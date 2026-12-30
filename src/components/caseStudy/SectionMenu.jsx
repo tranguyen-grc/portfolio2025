@@ -60,7 +60,7 @@ export default function SectionMenu({ sections, accentClass }) {
                 onClick={(e) => handleClick(e, id)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`text-sm-normal block py-0.5 transition-colors duration-200 ${
-                  isActive ? accentClass : 'text-[#6f7168] hover:text-[#232323]'
+                  isActive ? accentClass : 'text-[var(--label)] hover:text-[var(--ink)]'
                 }`}
               >
                 {label}

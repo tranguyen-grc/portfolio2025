@@ -10,10 +10,10 @@ import { getImage } from '../assets/images';
 const accentClass = 'text-cnt';
 
 const tints = {
-  cream: 'border-[#E9DDB9] bg-[#F8F3E4]',
-  pink: 'border-[#EBC9C7] bg-[#F6E1E0]/80',
-  taupe: 'border-[#C9C1B1] bg-[#D7D1C5]/60',
-  sage: 'border-[#CDD3B4] bg-[#E4E8D5]/80',
+  cream: 'border-[#E9DDB9] bg-[#F8F3E4] dark:border-[#4a4226] dark:bg-[#2e2a1b]',
+  pink: 'border-[#EBC9C7] bg-[#F6E1E0]/80 dark:border-[#54312f] dark:bg-[#3a2423]',
+  taupe: 'border-[#C9C1B1] bg-[#D7D1C5]/60 dark:border-[#47423a] dark:bg-[#2f2c27]',
+  sage: 'border-[#CDD3B4] bg-[#E4E8D5]/80 dark:border-[#414a2c] dark:bg-[#272c1c]',
 };
 
 const sections = [

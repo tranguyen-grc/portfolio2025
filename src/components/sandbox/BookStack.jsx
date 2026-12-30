@@ -51,13 +51,13 @@ function Rating({ value }) {
     <Star key={i} size={14} fill="currentColor" strokeWidth={0} className="flex-shrink-0" />
   ));
   return (
-    <p className="text-tiny-normal mt-3 flex items-center justify-between border-b border-[#e4e4de] pb-3 text-[#6f7168]">
+    <p className="text-tiny-normal mt-3 flex items-center justify-between border-b border-[var(--popup-line)] pb-3 text-[var(--label)]">
       {/* Filled stars are cut off at the rating, over a row of empty ones */}
-      <span aria-hidden="true" className="relative flex text-[#d5d6cf]">
+      <span aria-hidden="true" className="relative flex text-[var(--star-empty)]">
         {stars}
         <span
           style={{ width: `${(value / 5) * 100}%` }}
-          className="absolute inset-y-0 left-0 flex overflow-hidden text-[#8b9160]"
+          className="absolute inset-y-0 left-0 flex overflow-hidden text-[var(--accent)]"
         >
           {stars}
         </span>
@@ -94,7 +94,7 @@ export default function BookStack({ boardRef, floating }) {
             style={{
               transform: fanned ? `${title === selected ? 'translateY(-10px) ' : ''}${fan}` : pile,
             }}
-            className={`absolute left-1/2 top-2 -ml-11 block h-[7.875rem] w-[5.5rem] cursor-pointer overflow-hidden rounded-[4px_9px_9px_4px] bg-[#3a3a3a] shadow-[0_8px_18px_rgb(35_35_35/0.24)] transition-transform duration-500 ease-[cubic-bezier(0.3,1.4,0.5,1)] motion-reduce:transition-none ${
+            className={`absolute left-1/2 top-2 -ml-11 block h-[7.875rem] w-[5.5rem] cursor-pointer overflow-hidden rounded-[4px_9px_9px_4px] bg-[#3a3a3a] dark:ring-1 dark:ring-[#fff]/15 shadow-[0_8px_18px_rgb(35_35_35/0.24)] transition-transform duration-500 ease-[cubic-bezier(0.3,1.4,0.5,1)] motion-reduce:transition-none ${
               title === selected ? 'z-10' : ''
             }`}
           >
@@ -122,7 +122,7 @@ export default function BookStack({ boardRef, floating }) {
             <FramedImage src={book.cover} position={book.focus} className="h-36" />
             <Rating value={book.rating} />
             <h3 className="text-rg-sm-medium mt-3 text-black">{book.title}</h3>
-            <p className="text-sm-normal mt-1.5 text-[#5f615a]">{book.synopsis}</p>
+            <p className="text-sm-normal mt-1.5 text-[var(--muted)]">{book.synopsis}</p>
             <ul aria-label="Tags" className="mt-3.5 flex flex-wrap gap-1.5">
               {book.tags.map((tag) => (
                 <li key={tag} className="flex">

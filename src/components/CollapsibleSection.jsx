@@ -22,7 +22,7 @@ export default function CollapsibleSection({ title, children }) {
             size={22}
             strokeWidth={1.75}
             aria-hidden="true"
-            className={`text-[#6f7168] transition-[rotate,color] duration-300 ease-out group-hover:text-[#232323] motion-reduce:transition-none ${
+            className={`text-[var(--label)] transition-[rotate,color] duration-300 ease-out group-hover:text-[var(--ink)] motion-reduce:transition-none ${
               open ? 'rotate-180' : ''
             }`}
           />

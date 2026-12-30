@@ -87,7 +87,7 @@ export default function ToolDock() {
             {/* Marker behind the open group's button */}
             <span
               aria-hidden="true"
-              className={`absolute left-0 top-0 h-12 w-12 rounded-full bg-[#232323] transition-[translate,opacity] ${slideClass} ${
+              className={`absolute left-0 top-0 h-12 w-12 rounded-full bg-[var(--ink)] transition-[translate,opacity] ${slideClass} ${
                 active === GROUPS[0].label
                   ? ''
                   : 'translate-x-14 xl:translate-x-0 xl:translate-y-14'
@@ -105,7 +105,7 @@ export default function ToolDock() {
                   aria-controls={cardId}
                   onClick={() => handleClick(label)}
                   className={`relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors duration-300 ${
-                    isActive ? 'text-white' : 'text-black hover:bg-[#232323]/5'
+                    isActive ? 'text-[var(--on-ink)]' : 'text-black hover:bg-[var(--ink)]/5'
                   }`}
                 >
                   <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
@@ -114,13 +114,13 @@ export default function ToolDock() {
             })}
           </div>
         </Glass>
-        <h2 className="text-sm-normal text-[#5f615a] xl:text-center">Tools + Skills</h2>
+        <h2 className="text-sm-normal text-[var(--muted)] xl:text-center">Tools + Skills</h2>
       </div>
 
       {/* Both groups share one grid cell, so the card keeps its size when they swap */}
       <div
         id={cardId}
-        className={`w-full overflow-hidden rounded-[1.75rem] border border-[#dcddd7] bg-[#f8f8f5] p-4 shadow-[0_16px_34px_rgb(35_35_35/0.14)] transition-[translate,opacity,visibility] sm:max-w-[24.5rem] sm:p-5 xl:absolute xl:left-[4.875rem] xl:top-0 xl:w-[24.5rem] ${slideClass} ${
+        className={`w-full overflow-hidden rounded-[1.75rem] border border-[var(--line)] bg-[var(--raised)] p-4 shadow-[0_16px_34px_rgb(35_35_35/0.14)] transition-[translate,opacity,visibility] sm:max-w-[24.5rem] sm:p-5 xl:absolute xl:left-[4.875rem] xl:top-0 xl:w-[24.5rem] ${slideClass} ${
           open ? 'grid' : 'invisible hidden opacity-0 xl:grid xl:-translate-x-9'
         }`}
       >
@@ -134,10 +134,10 @@ export default function ToolDock() {
             <ul aria-label={`${label} tools`} className="grid grid-cols-4 gap-x-1 gap-y-3">
               {tools.map(({ name, src }) => (
                 <li key={name} className="group flex flex-col items-center gap-1">
-                  <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-[#e6e6e1] transition-[translate,box-shadow] duration-200 ease-out group-hover:shadow-[0_6px_14px_rgb(35_35_35/0.12)] motion-safe:group-hover:-translate-y-0.5">
+                  <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-[var(--fill)] transition-[translate,box-shadow] duration-200 ease-out group-hover:shadow-[0_6px_14px_rgb(35_35_35/0.12)] motion-safe:group-hover:-translate-y-0.5">
                     <img src={src} alt="" className="h-[1.875rem] w-[1.875rem] object-contain" />
                   </span>
-                  <span className="text-tiny-normal text-center text-[#5f615a]">{name}</span>
+                  <span className="text-tiny-normal text-center text-[var(--muted)]">{name}</span>
                 </li>
               ))}
             </ul>
@@ -145,7 +145,7 @@ export default function ToolDock() {
               {skills.map((skill) => (
                 <li
                   key={skill}
-                  className="text-sm-normal rounded-full bg-[#e6e6e1] px-3 py-1 text-black"
+                  className="text-sm-normal rounded-full bg-[var(--fill)] px-3 py-1 text-black"
                 >
                   {skill}
                 </li>

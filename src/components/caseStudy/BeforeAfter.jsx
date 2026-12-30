@@ -12,15 +12,15 @@ export default function BeforeAfter({ pairs, accentClass }) {
           as="li"
           amount={0.35}
           key={before.caption}
-          className="grid grid-cols-1 gap-x-14 gap-y-4 rounded-2xl border border-[#dcddd7] bg-[#efefeb] p-4 md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-14 gap-y-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 md:grid-cols-2"
         >
-          <Side {...before} label="Before" labelClass="text-[#6f7168]">
+          <Side {...before} label="Before" labelClass="text-[var(--label)]">
             {/* From md up, this fills the 3.5rem column gap, centered on the images */}
-            <div className="hidden text-[#6f7168] md:absolute md:inset-y-0 md:left-full md:flex md:w-14 md:items-center md:justify-center">
+            <div className="hidden text-[var(--label)] md:absolute md:inset-y-0 md:left-full md:flex md:w-14 md:items-center md:justify-center">
               <DrawnArrow size={24} />
             </div>
           </Side>
-          <DrawnArrow size={22} className="mx-auto rotate-90 text-[#6f7168] md:hidden" />
+          <DrawnArrow size={22} className="mx-auto rotate-90 text-[var(--label)] md:hidden" />
           <FollowUp>
             <Side {...after} label="After" labelClass={accentClass} />
           </FollowUp>

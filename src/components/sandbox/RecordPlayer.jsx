@@ -83,7 +83,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
         ref={baseRef}
         {...hoverProps}
         onPointerUp={pickSide}
-        className="relative h-[13.875rem] rounded-3xl border border-[#e2e3dd] bg-[#f8f6f0] shadow-[0_14px_30px_rgb(35_35_35/0.14)]"
+        className="relative h-[13.875rem] rounded-3xl border border-[var(--cabinet-line)] bg-[var(--cabinet)] shadow-[0_14px_30px_rgb(35_35_35/0.14)]"
       >
         <button
           type="button"
@@ -117,12 +117,12 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
             isPlaying && !isSwapping ? 'rotate-[23deg]' : ''
           }`}
         >
-          <span className="absolute -left-[10.5px] -top-[10.5px] h-[21px] w-[21px] rounded-full bg-[#3a3a3a] shadow-[0_0_0_4px_#e6e4dc]" />
-          <span className="absolute -left-[2px] top-0 h-[88px] w-[4px] rounded bg-[linear-gradient(#8f8f8c_82%,#232323_82%)]" />
+          <span className="absolute -left-[10.5px] -top-[10.5px] h-[21px] w-[21px] rounded-full bg-[var(--tonearm)] shadow-[0_0_0_4px_var(--tonearm-base)]" />
+          <span className="absolute -left-[2px] top-0 h-[88px] w-[4px] rounded bg-[linear-gradient(#8f8f8c_82%,var(--tonearm-tip)_82%)]" />
         </span>
 
         <div className="absolute bottom-3 left-4 right-[3.125rem]">
-          <p className="text-tiny-normal truncate text-[#6f7168]">{song.artist}</p>
+          <p className="text-tiny-normal truncate text-[var(--label)]">{song.artist}</p>
           <p className="truncate text-[0.8125rem] font-medium leading-5 text-black [font-family:'General_Sans',sans-serif]">
             {song.title}
           </p>
@@ -131,7 +131,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
           type="button"
           aria-label={action}
           onClick={toggle}
-          className="absolute bottom-3 right-3.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#232323] text-white"
+          className="absolute bottom-3 right-3.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] text-[var(--on-ink)]"
         >
           <Icon size={13} fill="currentColor" strokeWidth={1} aria-hidden="true" />
         </button>
@@ -140,7 +140,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
       <div
         role="group"
         aria-label="Choose a song"
-        className={`flex flex-col gap-0.5 rounded-[1.25rem] border border-[#dcddd7] bg-[#f8f8f5] p-1.5 ${
+        className={`flex flex-col gap-0.5 rounded-[1.25rem] border border-[var(--line)] bg-[var(--raised)] p-1.5 ${
           listOnHover
             ? `absolute top-6 w-[13rem] shadow-[0_16px_34px_rgb(35_35_35/0.14)] transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${listOnLeft ? 'right-full mr-2' : 'left-full ml-2'} ${showList ? '' : hiddenClass}`
             : 'mt-3'
@@ -154,11 +154,11 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
             aria-pressed={index === selected}
             onClick={() => setSelected(index)}
             className={`w-full cursor-pointer rounded-[0.875rem] px-3 py-2 text-left transition-colors duration-200 ${
-              index === selected ? 'bg-[#e6e6e1]' : 'hover:bg-[#232323]/5'
+              index === selected ? 'bg-[var(--fill)]' : 'hover:bg-[var(--ink)]/5'
             }`}
           >
             <span className="text-sm-normal block truncate text-black">{title}</span>
-            <span className="text-tiny-normal block truncate text-[#6f7168]">{artist}</span>
+            <span className="text-tiny-normal block truncate text-[var(--label)]">{artist}</span>
           </button>
         ))}
       </div>

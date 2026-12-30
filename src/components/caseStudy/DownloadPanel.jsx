@@ -10,7 +10,7 @@ export default function DownloadPanel({ title, description, href, label, tint })
     <Reveal
       as="aside"
       aria-labelledby="download-case-study-heading"
-      className="flex flex-col items-center gap-7 rounded-2xl border border-[#dcddd7] bg-[#efefeb] px-8 py-12 text-center"
+      className="flex flex-col items-center gap-7 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-8 py-12 text-center"
     >
       <div className="max-w-2xl">
         <h2 id="download-case-study-heading" className="mb-3 serif-heading text-black">

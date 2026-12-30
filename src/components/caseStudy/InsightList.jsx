@@ -8,10 +8,10 @@ export default function InsightList({ insights }) {
         <Reveal
           as="li"
           key={title}
-          className="grid grid-cols-1 gap-x-12 gap-y-3 border-t border-[#d1d2cc] py-8 last:border-b md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-12 gap-y-3 border-t border-[var(--line-strong)] py-8 last:border-b md:grid-cols-2"
         >
           <h3 className="max-w-[24rem] text-balance text-lg-rg-normal">{title}</h3>
-          <div className="text-[#5f615a] md:pt-[0.1875rem]">{description}</div>
+          <div className="text-[var(--muted)] md:pt-[0.1875rem]">{description}</div>
         </Reveal>
       ))}
     </ol>

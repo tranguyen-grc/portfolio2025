@@ -40,12 +40,12 @@ const communicationNeeds = [
   {
     icon: Building2,
     text: 'Team discussions needed to stay connected to specific properties and maintenance tasks.',
-    tileClass: 'bg-[#CDEDEF] text-[#058993]',
+    tileClass: 'bg-[#CDEDEF] text-[#058993] dark:bg-[#17393b] dark:text-[#6fd0d4]',
   },
   {
     icon: MessageCircle,
     text: "Employees also needed private conversations for quick check-ins that weren't tied to ongoing projects.",
-    tileClass: 'bg-[#EFE6C4] text-[#8A6A0B]',
+    tileClass: 'bg-[#EFE6C4] text-[#8A6A0B] dark:bg-[#3b3418] dark:text-[#e0c15f]',
   },
 ];
 

@@ -7,12 +7,12 @@ export default function IconGrid({ items }) {
     <Reveal
       as="ul"
       rise={0}
-      className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#dcddd7] bg-[#dcddd7] sm:grid-cols-2"
+      className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2"
     >
       {items.map((item) => {
         const Icon = item.icon;
         return (
-          <li key={item.text} className="bg-[#efefeb] p-6">
+          <li key={item.text} className="bg-[var(--surface)] p-6">
             <Reveal className="flex flex-col gap-5">
               <span
                 className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.tileClass}`}

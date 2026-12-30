@@ -21,7 +21,7 @@ export default function Sandbox() {
   return (
     <div
       ref={boardRef}
-      className="relative isolate grid justify-items-center gap-10 overflow-hidden rounded-[2rem] border border-[#dcddd7] bg-[#efefeb] bg-[radial-gradient(#cfd0c8_1px,transparent_1.2px)] bg-[size:22px_22px] px-4 py-7 sm:p-8 md:grid-cols-2 md:items-start xl:block xl:h-[40rem] xl:p-0"
+      className="relative isolate grid justify-items-center gap-10 overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] bg-[radial-gradient(var(--dot)_1px,transparent_1.2px)] bg-[size:22px_22px] px-4 py-7 sm:p-8 md:grid-cols-2 md:items-start xl:block xl:h-[40rem] xl:p-0"
     >
       <ToolDock />
 
@@ -43,7 +43,7 @@ export default function Sandbox() {
         <button
           type="button"
           onClick={() => setTidyCount((count) => count + 1)}
-          className="text-sm-normal absolute bottom-5 left-6 cursor-pointer rounded-full bg-[#e6e6e1] px-3 py-1.5 text-[#5f615a] transition-colors duration-200 hover:text-[#232323]"
+          className="text-sm-normal absolute bottom-5 left-6 cursor-pointer rounded-full bg-[var(--fill)] px-3 py-1.5 text-[var(--muted)] transition-colors duration-200 hover:text-[var(--ink)]"
         >
           Tidy up
         </button>

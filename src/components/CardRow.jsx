@@ -65,7 +65,7 @@ function getTarget(index, { count, focus, open, ratio }, box) {
 }
 
 const roundButton =
-  'flex h-11 w-11 flex-shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#e6e6e1] text-black transition-colors duration-200 hover:bg-[#dadad3]';
+  'flex h-11 w-11 flex-shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--fill)] text-black transition-colors duration-200 hover:bg-[var(--fill-hover)]';
 
 // A row of standing cards to rifle through. The row parts around one piece, picked by moving the
 // mouse along it, swiping, or the arrow keys. Clicking opens that piece at its full shape.
@@ -238,7 +238,7 @@ export default function CardRow({ items }) {
                 zIndex: isOpen ? count + 1 : count - i,
                 backgroundColor: getImageColor(image),
               }}
-              className="absolute left-0 top-0 block cursor-pointer overflow-hidden rounded-md shadow-[0_10px_24px_rgb(35_35_35/0.16)] will-change-transform"
+              className="absolute left-0 top-0 block cursor-pointer overflow-hidden rounded-md dark:ring-1 dark:ring-[#fff]/15 shadow-[0_10px_24px_rgb(35_35_35/0.16)] will-change-transform"
             >
               <img
                 {...getImage(image)}
@@ -275,7 +275,7 @@ export default function CardRow({ items }) {
             </button>
             <div aria-live="polite" className="w-[24rem] min-w-0 text-center">
               {item.title && <p className="text-rg-sm-medium text-black">{item.title}</p>}
-              <p className="text-sm-normal text-[#5f615a]">
+              <p className="text-sm-normal text-[var(--muted)]">
                 {item.detail ?? `${focus + 1} / ${count}`}
               </p>
               {item.href && (
@@ -309,20 +309,20 @@ export default function CardRow({ items }) {
               className="absolute bottom-0 left-0 w-56"
             >
               {item.title && <p className="text-rg-sm-medium text-black">{item.title}</p>}
-              {item.detail && <p className="text-sm-normal text-[#5f615a]">{item.detail}</p>}
+              {item.detail && <p className="text-sm-normal text-[var(--muted)]">{item.detail}</p>}
             </Motion.div>
           </div>
           <div className="pointer-events-none absolute inset-x-6 bottom-4 flex items-end justify-between gap-4 sm:inset-x-10">
             <div>
               <div className="lg:hidden">
                 {item.title && <p className="text-rg-sm-medium text-black">{item.title}</p>}
-                {item.detail && <p className="text-sm-normal text-[#5f615a]">{item.detail}</p>}
+                {item.detail && <p className="text-sm-normal text-[var(--muted)]">{item.detail}</p>}
               </div>
-              <p className="text-sm-normal text-[#5f615a]">
+              <p className="text-sm-normal text-[var(--muted)]">
                 {focus + 1} / {count}
               </p>
             </div>
-            <p className="text-sm-normal flex-shrink-0 text-[#5f615a]">
+            <p className="text-sm-normal flex-shrink-0 text-[var(--muted)]">
               <span className="hidden [@media(hover:hover)]:inline">Click to open</span>
               <span className="[@media(hover:hover)]:hidden">Swipe, then tap</span>
             </p>

@@ -12,13 +12,13 @@ export default function ProjectCard({ to, name, title, description, role, durati
       to={to}
       className="block rounded-[2rem] transition-transform duration-500 ease-out motion-safe:hover:scale-[1.02]"
     >
-      <Reveal className="grid gap-6 rounded-[2rem] border border-[#dcddd7] bg-[#efefeb] p-4 sm:p-6 lg:grid-cols-[2fr_3fr] lg:gap-10">
+      <Reveal className="grid gap-6 rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-6 lg:grid-cols-[2fr_3fr] lg:gap-10">
         <div className="order-2 flex flex-col px-2 pb-2 lg:order-1 lg:py-4 lg:pl-4 lg:pr-0">
-          <p className="text-rg-sm-normal mb-3 text-[#5f615a]">{name}</p>
+          <p className="text-rg-sm-normal mb-3 text-[var(--muted)]">{name}</p>
           <h2 className="serif-heading mb-2 text-balance text-black">{title}</h2>
           <p className="text-rg-sm-normal text-black">{description}</p>
 
-          <div className="text-sm-normal mt-6 text-[#5f615a] lg:mt-auto lg:pt-6">
+          <div className="text-sm-normal mt-6 text-[var(--muted)] lg:mt-auto lg:pt-6">
             <p>{role}</p>
             <p>{duration}</p>
           </div>

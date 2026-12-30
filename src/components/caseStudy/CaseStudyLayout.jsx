@@ -37,7 +37,7 @@ export default function CaseStudyLayout({
         <article aria-labelledby="case-study-title">
           <header className="pb-14 pt-16 md:pt-20">
             {breadcrumb && (
-              <Reveal as="p" className="mb-8 text-sm-normal text-[#6f7168]">
+              <Reveal as="p" className="mb-8 text-sm-normal text-[var(--label)]">
                 {breadcrumb}
               </Reveal>
             )}

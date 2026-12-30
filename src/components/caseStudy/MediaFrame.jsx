@@ -21,10 +21,10 @@ export default function MediaFrame({
   return (
     <Reveal
       as="figure"
-      className={`flex flex-col overflow-hidden rounded-2xl border border-[#d1d2cc]/70 bg-[#efefeb] p-3 ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)]/70 bg-[var(--surface)] p-3 ${className}`}
     >
       {label && (
-        <p className="text-tiny-normal px-1 pb-3 uppercase tracking-wider text-[#6f7168]">
+        <p className="text-tiny-normal px-1 pb-3 uppercase tracking-wider text-[var(--label)]">
           {label}
         </p>
       )}

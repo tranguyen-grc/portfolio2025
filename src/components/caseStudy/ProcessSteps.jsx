@@ -9,7 +9,7 @@ export default function ProcessSteps({ steps }) {
     <ol className="grid grid-cols-1 gap-x-20 gap-y-8 md:grid-cols-2">
       {steps.map(({ title, methods }, index) => (
         <Reveal as="li" key={title} className="relative">
-          <h3 className="border-b border-[#d1d2cc] pb-4 text-lg-rg-normal">{title}</h3>
+          <h3 className="border-b border-[var(--line-strong)] pb-4 text-lg-rg-normal">{title}</h3>
           <ul className="flex flex-col gap-4 pt-5">
             {methods.map(({ name, tags }) => (
               <li key={name} className="flex flex-col gap-2.5">
@@ -20,7 +20,7 @@ export default function ProcessSteps({ steps }) {
           </ul>
           {index < steps.length - 1 && (
             // From md up, this fills the 5rem column gap, level with the headings
-            <div className="flex pt-8 text-[#6f7168] md:absolute md:left-full md:top-0 md:h-[1.875rem] md:w-20 md:items-center md:justify-center md:pt-0">
+            <div className="flex pt-8 text-[var(--label)] md:absolute md:left-full md:top-0 md:h-[1.875rem] md:w-20 md:items-center md:justify-center md:pt-0">
               <ArrowRight
                 size={22}
                 strokeWidth={1.75}

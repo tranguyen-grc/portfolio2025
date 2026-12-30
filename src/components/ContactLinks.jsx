@@ -22,7 +22,7 @@ export default function ContactLinks({ className = '', iconClass }) {
           <img src={icon} alt={label} className={iconClass} />
           <span
             aria-hidden="true"
-            className="text-tiny-normal pointer-events-none absolute left-1/2 top-full z-10 mt-1.5 -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-md bg-[#232323] px-2 py-0.5 text-white opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+            className="text-tiny-normal pointer-events-none absolute left-1/2 top-full z-10 mt-1.5 -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-md bg-[var(--ink)] px-2 py-0.5 text-[var(--on-ink)] opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
           >
             {label}
           </span>

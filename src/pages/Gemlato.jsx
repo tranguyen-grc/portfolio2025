@@ -43,22 +43,22 @@ const challengeGoals = [
   {
     icon: Gem,
     text: "Reflect Gemlato's premium brand",
-    tileClass: 'bg-[#D1F4F4] text-[#0B8A8F]',
+    tileClass: 'bg-[#D1F4F4] text-[#0B8A8F] dark:bg-[#17393b] dark:text-[#6fd0d4]',
   },
   {
     icon: IceCreamCone,
     text: 'Showcase what makes their gelato unique',
-    tileClass: 'bg-[#D4F2E1] text-[#16894F]',
+    tileClass: 'bg-[#D4F2E1] text-[#16894F] dark:bg-[#1c3a2a] dark:text-[#7bd3a2]',
   },
   {
     icon: MessageCircleQuestion,
     text: 'Help customers answer common questions without calling the shop',
-    tileClass: 'bg-[#E5DAEE] text-[#7A35B5]',
+    tileClass: 'bg-[#E5DAEE] text-[#7A35B5] dark:bg-[#35284a] dark:text-[#c9a8ee]',
   },
   {
     icon: Store,
     text: 'Support future online ordering while encouraging in-store visits',
-    tileClass: 'bg-[#F6D8EA] text-[#C0267F]',
+    tileClass: 'bg-[#F6D8EA] text-[#C0267F] dark:bg-[#43233a] dark:text-[#f08cc6]',
   },
 ];
 
@@ -113,24 +113,24 @@ const taskFlows = [
     title: 'Explore flavors and discover something appealing.',
     description:
       'Browse flavors with guidance from featured flavors, descriptive tags, and customer reviews.',
-    tintClass: 'border-[#B5E2E2] bg-[#D1F4F4]/60',
+    tintClass: 'border-[#B5E2E2] bg-[#D1F4F4]/60 dark:border-[#25504f] dark:bg-[#17302f]',
   },
   {
     title: 'Find a flavor with confidence.',
     description:
       'Pick with guidance from featured flavors, descriptive tags, and customer reviews.',
-    tintClass: 'border-[#B9E0CA] bg-[#D4F2E1]/60',
+    tintClass: 'border-[#B9E0CA] bg-[#D4F2E1]/60 dark:border-[#2b513b] dark:bg-[#1a3024]',
   },
   {
     title: 'Make an informed gelato choice that fits your needs.',
     description:
       'Understand what allergens are in each ingredient and see if it fits your dietary needs.',
-    tintClass: 'border-[#D2C2E0] bg-[#E5DAEE]/60',
+    tintClass: 'border-[#D2C2E0] bg-[#E5DAEE]/60 dark:border-[#4a3a62] dark:bg-[#2a2238]',
   },
   {
     title: "Learn Gemlato's story and values.",
     description: "Understand Gemlato's story and what sets them apart from other gelato shops.",
-    tintClass: 'border-[#E8BFD8] bg-[#F6D8EA]/60',
+    tintClass: 'border-[#E8BFD8] bg-[#F6D8EA]/60 dark:border-[#5c3450] dark:bg-[#361f2f]',
   },
 ];
 

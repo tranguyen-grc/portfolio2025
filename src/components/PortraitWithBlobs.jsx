@@ -20,19 +20,21 @@ const MAX_STRETCH = 0.2;
 // idle:   gentle bob (px), size change (1 = no change) and seconds per cycle
 const BLOBS = [
   {
-    className: 'h-20 w-20 sm:h-28 sm:w-28 md:h-40 md:w-40 bg-[#e2c49c] blur-lg md:blur-xl',
+    className: 'h-20 w-20 sm:h-28 sm:w-28 md:h-40 md:w-40 bg-[var(--blob-sand)] blur-lg md:blur-xl',
     home: { x: -0.263, y: -0.31 },
     spring: { stiffness: 110, damping: 11, mass: 0.8 },
     idle: { bob: -14, scale: 1.08, duration: 5 },
   },
   {
-    className: 'h-28 w-28 sm:h-36 sm:w-36 md:h-52 md:w-52 bg-[#b9bbb4] blur-xl md:blur-2xl',
+    className:
+      'h-28 w-28 sm:h-36 sm:w-36 md:h-52 md:w-52 bg-[var(--blob-gray)] blur-xl md:blur-2xl',
     home: { x: 0.233, y: 0.302 },
     spring: { stiffness: 80, damping: 12, mass: 1 },
     idle: { bob: 12, scale: 1.07, duration: 6 },
   },
   {
-    className: 'h-20 w-20 sm:h-24 sm:w-24 md:h-36 md:w-36 bg-[#b9bd8f] blur-lg md:blur-xl',
+    className:
+      'h-20 w-20 sm:h-24 sm:w-24 md:h-36 md:w-36 bg-[var(--blob-olive)] blur-lg md:blur-xl',
     home: { x: 0.172, y: -0.112 },
     spring: { stiffness: 140, damping: 11, mass: 0.7 },
     idle: { bob: -16, scale: 1.1, duration: 4.5 },

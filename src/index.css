@@ -2,6 +2,8 @@
 @import 'open-glass-ui/styles.css' layer(ogui);
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-theme='dark'] *));
+
 :root {
   /* Text colors */
   --text-black: #232323;
@@ -24,6 +26,121 @@
   /* Page backdrop: olive is RGB channels, so each use can set its own opacity */
   --backdrop-olive: 139 141 104;
   --backdrop-grid-size: 28px;
+}
+
+/* Theme colors. `data-theme` sits on <html>. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --cabinet: #f8f6f0;
+  --cabinet-line: #e2e3dd;
+  --tonearm: #3a3a3a;
+  --tonearm-base: #e6e4dc;
+  --tonearm-tip: #232323;
+  --window: #fbfbf9;
+  --window-dot: #b9bbb4;
+  --pad-shell-1: #dcdad5;
+  --pad-shell-2: #eae8e4;
+  --pad-shell-3: #faf9f7;
+  --pad-plastic-1: #cfc7be;
+  --pad-plastic-2: #b3aaa0;
+  --pad-shoulder: #c3b9af;
+  --pad-inside: #8b8782;
+  --pad-core: #9d9690;
+  --pad-small: #beb4aa;
+  --pad-rim: #ffffff;
+  --pad-edge: #cbc8c2;
+  --text-black: #232323;
+  --text-darkgray: #94968c;
+  --text-mediumgray: #d1d2cc;
+  --text-bespoke: #058993;
+  --text-gemlato: #c0379d;
+  --text-cnt: #722121;
+  --bg-white: #fbfafa;
+  --ink: #232323;
+  --on-ink: #efefef;
+  --muted: #5f615a;
+  --label: #6f7168;
+  --surface: #efefeb;
+  --raised: #f8f8f5;
+  --popup: #fdfdfb;
+  --fill: #e6e6e1;
+  --fill-hover: #dadad3;
+  --line: #dcddd7;
+  --line-strong: #d1d2cc;
+  --popup-line: #e4e4de;
+  --chip: #ffffff;
+  --nav-active: #50524b;
+  --star-empty: #d5d6cf;
+  --accent: #8b9160;
+  --dot: #cfd0c8;
+  --blob-sand: #e2c49c;
+  --blob-gray: #b9bbb4;
+  --blob-olive: #b9bd8f;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --cabinet: #2b2a25;
+  --cabinet-line: #403f37;
+  --tonearm: #77756a;
+  --tonearm-base: #45443c;
+  --tonearm-tip: #d8d5c8;
+  --window: #272822;
+  --window-dot: #5a5c52;
+  --pad-shell-1: #36352f;
+  --pad-shell-2: #413f39;
+  --pad-shell-3: #525048;
+  --pad-plastic-1: #6e695f;
+  --pad-plastic-2: #504c45;
+  --pad-shoulder: #57534b;
+  --pad-inside: #1c1b18;
+  --pad-core: #24231f;
+  --pad-small: #6e695f;
+  --pad-rim: #7d7a6e;
+  --pad-edge: #5f5d53;
+  --text-black: #ecebe4;
+  --text-darkgray: #94968c;
+  --text-mediumgray: #45473d;
+  --text-bespoke: #55c5cd;
+  --text-gemlato: #e88bcf;
+  --text-cnt: #e09a95;
+  --bg-white: #171814;
+  --ink: #ecebe4;
+  --on-ink: #1c1d18;
+  --muted: #b4b6aa;
+  --label: #a0a296;
+  --surface: #20211c;
+  --raised: #272822;
+  --popup: #272822;
+  --fill: #2f302a;
+  --fill-hover: #3b3c35;
+  --line: #383a32;
+  --line-strong: #45473d;
+  --popup-line: #3f4138;
+  --chip: #30312b;
+  --nav-active: #a0a296;
+  --star-empty: #4a4c42;
+  --accent: #b9bd8f;
+  --dot: #383a32;
+  --blob-sand: #6b5a3c;
+  --blob-gray: #4d4f47;
+  --blob-olive: #646a40;
+}
+
+/* Inherited text, for anything without its own color */
+html[data-theme='dark'] body {
+  color: var(--text-black);
+}
+
+/* Added for a moment while switching themes */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-fade * {
+    transition:
+      background-color 0.35s,
+      border-color 0.35s,
+      color 0.35s !important;
+  }
 }
 
 body {

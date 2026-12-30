@@ -12,15 +12,15 @@ export default function IterationList({ iterations, accentClass }) {
           as="li"
           amount={0.35}
           key={title}
-          className="grid grid-cols-1 gap-5 rounded-2xl border border-[#dcddd7] bg-[#efefeb] p-6 md:grid-cols-[1fr_1.5rem_1fr] md:gap-x-8"
+          className="grid grid-cols-1 gap-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:grid-cols-[1fr_1.5rem_1fr] md:gap-x-8"
         >
           <div className="flex flex-col gap-3">
             <h3 className="text-balance text-lg-rg-normal">{title}</h3>
-            <p className="text-[#5f615a]">{finding}</p>
+            <p className="text-[var(--muted)]">{finding}</p>
           </div>
           <DrawnArrow
             size={24}
-            className="rotate-90 place-self-center text-[#6f7168] md:rotate-0"
+            className="rotate-90 place-self-center text-[var(--label)] md:rotate-0"
           />
           <FollowUp className="flex flex-col gap-3">
             {/* Same line height as the title opposite, so both columns start level */}

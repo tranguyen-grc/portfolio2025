@@ -17,6 +17,19 @@
       rel="stylesheet"
     />
 
+    <!-- Set the theme before anything is drawn, so the page never flashes the other one -->
+    <script>
+      // A choice made with the nav bar button wins over the device's setting
+      (function () {
+        var saved;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        var prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      })();
+    </script>
+
     <title>Tra Nguyen</title>
   </head>
   <body>

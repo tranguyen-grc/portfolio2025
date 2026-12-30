@@ -4,21 +4,31 @@ import Work from './pages/Work';
 import Archive from './pages/Fun';
 import About from './pages/About';
 import NotFound from './pages/NotFound';
+import { useTheme } from './theme';
 import ScrollToTop from './components/ScrollToTop';
 import Bespoke from './pages/BespokeApp';
 import Gemlato from './pages/Gemlato';
 import CNT from './pages/CNT';
 
-// Glass tinted with the site's warm gray (--text-mediumgray)
-const glassTheme = {
-  appearance: 'light',
-  style: { color: 'inherit' },
-  theme: { glass: { tint: '#d1d2cc', opacity: 1.4, lensing: 0.6, shadow: 0.7 } },
+// Glass tinted with the site's warm gray, or smoked in the dark theme
+const glassThemes = {
+  light: {
+    appearance: 'light',
+    style: { color: 'inherit' },
+    theme: { glass: { tint: '#d1d2cc', opacity: 1.4, lensing: 0.6, shadow: 0.7 } },
+  },
+  dark: {
+    appearance: 'dark',
+    style: { color: 'inherit' },
+    theme: { glass: { tint: '#3a3c33', opacity: 1.4, lensing: 0.6, shadow: 0.7 } },
+  },
 };
 
 function App() {
+  const theme = useTheme();
+
   return (
-    <GlassSystemProvider theme={glassTheme}>
+    <GlassSystemProvider theme={glassThemes[theme]}>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Work />} />

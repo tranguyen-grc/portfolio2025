@@ -20,7 +20,7 @@ export default function FeatureCards({ features }) {
           </div>
           <div className="flex flex-col gap-3 px-3 pb-3 pt-6">
             <h3 className="text-lg-rg-normal">{title}</h3>
-            <p className="text-[#5f615a]">{description}</p>
+            <p className="text-[var(--muted)]">{description}</p>
           </div>
         </Reveal>
       ))}

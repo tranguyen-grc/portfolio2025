@@ -193,7 +193,7 @@ export default function Fun() {
                     aria-pressed={isActive}
                     onClick={() => setActive(tab)}
                     className={`text-rg-sm-medium relative cursor-pointer rounded-full px-5 py-2 transition-colors duration-300 ${
-                      isActive ? 'text-white' : 'text-black'
+                      isActive ? 'text-[var(--on-ink)]' : 'text-black'
                     }`}
                   >
                     {isActive && (
@@ -201,7 +201,7 @@ export default function Fun() {
                         layoutId="fun-tab"
                         aria-hidden="true"
                         transition={{ duration: reduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-0 rounded-full bg-[#232323]"
+                        className="absolute inset-0 rounded-full bg-[var(--ink)]"
                       />
                     )}
                     <span className="relative">

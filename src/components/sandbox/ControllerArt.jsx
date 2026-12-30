@@ -11,13 +11,13 @@ export default function ControllerArt({ className }) {
     <svg viewBox="96 22 548 384" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id="pad-shell" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#dcdad5" />
-          <stop offset="0.5" stopColor="#eae8e4" />
-          <stop offset="1" stopColor="#faf9f7" />
+          <stop offset="0" style={{ stopColor: 'var(--pad-shell-1)' }} />
+          <stop offset="0.5" style={{ stopColor: 'var(--pad-shell-2)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--pad-shell-3)' }} />
         </linearGradient>
         <linearGradient id="pad-plastic" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#cfc7be" />
-          <stop offset="1" stopColor="#b3aaa0" />
+          <stop offset="0" style={{ stopColor: 'var(--pad-plastic-1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--pad-plastic-2)' }} />
         </linearGradient>
         <radialGradient id="pad-stick" cx="0.5" cy="0.35" r="0.65">
           <stop offset="0" stopColor="#77767a" />
@@ -37,7 +37,7 @@ export default function ControllerArt({ className }) {
       {/* Shoulder buttons */}
       <path
         d="M160 58 Q190 28 250 36 L262 46 L166 66 Z M580 58 Q550 28 490 36 L478 46 L574 66 Z"
-        fill="#c3b9af"
+        style={{ fill: 'var(--pad-shoulder)' }}
       />
 
       <path d={SHELL} fill="url(#pad-shell)" />
@@ -45,19 +45,32 @@ export default function ControllerArt({ className }) {
         <g filter="url(#pad-blur)">
           <path
             d="M146 175 Q200 140 268 190 Q268 262 226 292 Q196 330 172 350 Q142 330 142 270 Z M594 175 Q540 140 472 190 Q472 262 514 292 Q544 330 568 350 Q598 330 598 270 Z"
-            fill="#8b8782"
+            style={{ fill: 'var(--pad-inside)' }}
             opacity="0.7"
           />
-          <ellipse cx="370" cy="185" rx="78" ry="42" fill="#9d9690" opacity="0.6" />
+          <ellipse
+            cx="370"
+            cy="185"
+            rx="78"
+            ry="42"
+            style={{ fill: 'var(--pad-core)' }}
+            opacity="0.6"
+          />
           <ellipse cx="370" cy="200" rx="46" ry="30" fill="#ffab85" opacity="0.85" />
           <ellipse cx="211" cy="140" rx="44" ry="26" fill="#ffc19f" opacity="0.7" />
           <ellipse cx="530" cy="146" rx="44" ry="26" fill="#ffc19f" opacity="0.7" />
           <ellipse cx="370" cy="262" rx="36" ry="14" fill="#c8ef8f" />
         </g>
         {/* Light catching the edge of the shell */}
-        <path d={SHELL} fill="none" stroke="#fff" strokeWidth="14" filter="url(#pad-rim)" />
+        <path
+          d={SHELL}
+          fill="none"
+          style={{ stroke: 'var(--pad-rim)' }}
+          strokeWidth="14"
+          filter="url(#pad-rim)"
+        />
       </g>
-      <path d={SHELL} fill="none" stroke="#cbc8c2" strokeWidth="1.5" />
+      <path d={SHELL} fill="none" style={{ stroke: 'var(--pad-edge)' }} strokeWidth="1.5" />
 
       <path d={TOUCHPAD} fill="url(#pad-plastic)" stroke="#d39a72" strokeWidth="1.5" />
 
@@ -96,7 +109,7 @@ export default function ControllerArt({ className }) {
           width="12"
           height="22"
           rx="6"
-          fill="#beb4aa"
+          style={{ fill: 'var(--pad-small)' }}
           stroke="#c98a62"
           strokeWidth="1.5"
         />

@@ -88,7 +88,7 @@ export default function BoardPopup({
       animate={{ opacity: 1, scale: 1, transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] } }}
       exit={{ ...hidden, transition: { duration: 0.12 } }}
       style={floating ? place : undefined}
-      className={`rounded-[1.125rem] border border-[#e6e6e0] bg-[#fdfdfb] p-4 text-left shadow-[0_12px_28px_rgb(35_35_35/0.13)] ${
+      className={`rounded-[1.125rem] border border-[var(--popup-line)] bg-[var(--popup)] p-4 text-left shadow-[0_12px_28px_rgb(35_35_35/0.13)] ${
         floating ? 'absolute z-10' : 'relative mt-4'
       } ${className}`}
     >
@@ -96,7 +96,7 @@ export default function BoardPopup({
         type="button"
         aria-label="Close"
         onClick={closeAndRefocus}
-        className="absolute right-2 top-2 z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#e4e4de] bg-[#fff] text-[#5f615a] transition-colors duration-200 hover:text-[#232323]"
+        className="absolute right-2 top-2 z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[var(--popup-line)] bg-[var(--chip)] text-[var(--muted)] transition-colors duration-200 hover:text-[var(--ink)]"
       >
         <X size={14} aria-hidden="true" />
       </button>

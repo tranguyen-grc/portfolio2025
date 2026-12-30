@@ -7,7 +7,7 @@ export default function ProjectDetails({ details, skills }) {
     <dl className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
       {details.map(({ label, value }) => (
         <div key={label}>
-          <dt className="mb-2 text-sm-normal text-[#6f7168]">{label}</dt>
+          <dt className="mb-2 text-sm-normal text-[var(--label)]">{label}</dt>
           {[value].flat().map((line) => (
             <dd key={line} className="text-rg-sm-normal text-black">
               {line}
@@ -17,7 +17,7 @@ export default function ProjectDetails({ details, skills }) {
       ))}
       {skills && (
         <div>
-          <dt className="mb-2 text-sm-normal text-[#6f7168]">Skills</dt>
+          <dt className="mb-2 text-sm-normal text-[var(--label)]">Skills</dt>
           <dd>
             <TagList tags={skills} />
           </dd>

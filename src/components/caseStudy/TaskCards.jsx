@@ -11,7 +11,7 @@ export default function TaskCards({ tasks }) {
           className={`flex flex-col gap-3 rounded-2xl border p-6 ${tintClass}`}
         >
           <h3 className="text-balance text-lg-rg-normal">{title}</h3>
-          <p className="text-[#5f615a]">{description}</p>
+          <p className="text-[var(--muted)]">{description}</p>
         </Reveal>
       ))}
     </ol>

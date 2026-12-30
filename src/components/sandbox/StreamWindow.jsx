@@ -10,11 +10,11 @@ export default function StreamWindow() {
       target="_blank"
       rel="noopener noreferrer"
       draggable={false}
-      className="group block w-[11.75rem] overflow-hidden rounded-2xl bg-[#fbfbf9] shadow-[0_10px_22px_rgb(35_35_35/0.14)]"
+      className="group block w-[11.75rem] overflow-hidden rounded-2xl bg-[var(--window)] shadow-[0_10px_22px_rgb(35_35_35/0.14)]"
     >
-      <span aria-hidden="true" className="flex gap-[5px] bg-[#e6e6e1] px-3 py-2">
+      <span aria-hidden="true" className="flex gap-[5px] bg-[var(--fill)] px-3 py-2">
         {[0, 1, 2].map((dot) => (
-          <span key={dot} className="h-2 w-2 rounded-full bg-[#b9bbb4]" />
+          <span key={dot} className="h-2 w-2 rounded-full bg-[var(--window-dot)]" />
         ))}
       </span>
       <span className="flex h-[4.75rem] items-center gap-3 bg-[#0e0e10] px-4">
