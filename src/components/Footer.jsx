@@ -14,7 +14,7 @@ export default function Footer() {
       </div>
 
       {/* Icons */}
-      <div className="flex gap-10 items-center">
+      <div className="flex gap-5 items-center">
         <a href="https://www.linkedin.com/in/nguyen-tra/" target="_blank" rel="noopener noreferrer">
           <img src={linkedin} alt="LinkedIn" className="h-6 w-7 cursor-pointer" />
         </a>

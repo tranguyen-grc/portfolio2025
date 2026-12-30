@@ -53,8 +53,8 @@ body::before {
 
 body::after {
   background-image:
-    linear-gradient(to right, rgb(var(--backdrop-olive) / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--backdrop-olive) / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--backdrop-olive) / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--backdrop-olive) / 0.04) 1px, transparent 1px);
   background-size: var(--backdrop-grid-size) var(--backdrop-grid-size);
   background-position: center top;
   /* Fade the grid out toward all four edges */
