@@ -1,12 +1,13 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import useMediaQuery from '../sandbox/useMediaQuery';
-import BinaryText from './BinaryText';
+import { BookPages, TurningPages } from './BookPages';
 import MagnifyingGlass from './MagnifyingGlass';
+import NoteList from './NoteList';
 import { GLASS_RADIUS, GLASS_ZOOM } from './styles';
 
-const WELCOME = { id: 'welcome', name: 'Tra', text: 'You found it! Thanks for stopping by :)' };
 const GLIDE = '0.45s cubic-bezier(0.22, 1, 0.36, 1)';
 const KEY_STEP = 16;
+const SWIPE = 40;
 const MOVES = {
   ArrowLeft: [-1, 0],
   ArrowRight: [1, 0],
@@ -14,35 +15,13 @@ const MOVES = {
   ArrowDown: [0, 1],
 };
 
-const formatDate = (date) =>
-  new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
-
-// In a book, two notes per page, down the left page and then the right
-const BOOK_LAYOUT =
-  'md:grid md:grid-flow-col md:grid-cols-2 md:grid-rows-[auto_auto] md:content-start md:gap-x-20';
-
-function Notes({ notes, show, inBook }) {
-  return (
-    <ul aria-hidden="true" className={`flex flex-col gap-6 ${inBook ? BOOK_LAYOUT : ''}`}>
-      {notes.map(({ id, name, text, date }) => (
-        <li key={id}>
-          <p className="text-tiny-normal mb-1.5">
-            {name}
-            {date && <span className="opacity-75"> · {formatDate(date)}</span>}
-          </p>
-          <BinaryText text={text} show={show} />
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 // Notes in binary, with a magnifying glass to drag over them. Two copies of the notes sit on top
 // of each other: the digits, and a sheet with the letters. Only the part of the sheet inside the
 // glass shows, slightly enlarged. Between them, a red disc under the glass washes out the digits.
-export default function NoteWall({ notes, decoded, inBook = false }) {
+// `book` lays the notes out on its pages: { isSpread, turning, onTurn }.
+export default function NoteWall({ notes, decoded, book }) {
   const wallRef = useRef(null);
   const sheetRef = useRef(null);
   const lettersRef = useRef(null);
@@ -50,10 +29,18 @@ export default function NoteWall({ notes, decoded, inBook = false }) {
   const glassRef = useRef(null);
   const position = useRef(null);
   const grip = useRef(null);
+  const swipe = useRef(null);
   const isSmall = useMediaQuery('(max-width: 639px)');
   const scale = isSmall ? 0.75 : 1;
-  const all = [WELCOME, ...notes];
-  const padding = inBook ? 'p-7 md:p-10' : 'p-5 sm:p-7';
+  const turning = book?.turning;
+  const renderNotes = (show) =>
+    book ? (
+      <BookPages notes={notes} show={show} isSpread={book.isSpread} />
+    ) : (
+      <div className="p-5 sm:p-7">
+        <NoteList notes={notes} show={show} />
+      </div>
+    );
 
   // Centers the glass on a point of the wall, as near as fits
   const place = useCallback(
@@ -92,7 +79,8 @@ export default function NoteWall({ notes, decoded, inBook = false }) {
       const welcome = sheetRef.current.querySelector('.binary-text > *');
       const { x, y } = position.current ?? {
         x: 0,
-        y: welcome.offsetTop + welcome.offsetHeight / 2,
+        // Nothing is written on a blank page
+        y: welcome ? welcome.offsetTop + welcome.offsetHeight / 2 : 0,
       };
       place(x, y, glide);
     };
@@ -106,6 +94,11 @@ export default function NoteWall({ notes, decoded, inBook = false }) {
     observer.observe(wallRef.current);
     return () => observer.disconnect();
   }, [place]);
+
+  // The book keeps the height of its fullest page so far, so the buttons under it stay put
+  useLayoutEffect(() => {
+    if (book) wallRef.current.style.minHeight = `${wallRef.current.offsetHeight}px`;
+  });
 
   const handlePointerDown = (event) => {
     if (event.button !== 0) return;
@@ -132,6 +125,22 @@ export default function NoteWall({ notes, decoded, inBook = false }) {
     place(position.current.x + move[0] * KEY_STEP, position.current.y + move[1] * KEY_STEP);
   };
 
+  // Swiping turns the page on touch screens
+  const handleWallPointerDown = (event) => {
+    swipe.current =
+      book && event.pointerType !== 'mouse' && !glassRef.current.contains(event.target)
+        ? { x: event.clientX, y: event.clientY }
+        : null;
+  };
+
+  const handleWallPointerUp = (event) => {
+    if (!swipe.current) return;
+    const x = event.clientX - swipe.current.x;
+    const y = event.clientY - swipe.current.y;
+    swipe.current = null;
+    if (Math.abs(x) > SWIPE && Math.abs(x) > Math.abs(y) * 1.5) book.onTurn(x < 0 ? 1 : -1);
+  };
+
   // Clicking the wall brings the glass over, which saves a long drag
   const handleWallClick = (event) => {
     if (decoded || glassRef.current.contains(event.target)) return;
@@ -141,9 +150,9 @@ export default function NoteWall({ notes, decoded, inBook = false }) {
 
   return (
     // The glass may hang over the wall, but not widen the page. The book's dialog sees to that itself.
-    <div className={inBook ? '' : '-mx-6 overflow-x-clip px-6 sm:-mx-10 sm:px-10'}>
+    <div className={book ? '' : '-mx-6 overflow-x-clip px-6 sm:-mx-10 sm:px-10'}>
       <ul className="sr-only">
-        {all.map(({ id, name, text }) => (
+        {notes.map(({ id, name, text }) => (
           <li key={id}>
             {name}: {text}
           </li>
@@ -153,16 +162,30 @@ export default function NoteWall({ notes, decoded, inBook = false }) {
       <div
         ref={wallRef}
         onClick={handleWallClick}
+        onPointerDown={handleWallPointerDown}
+        onPointerUp={handleWallPointerUp}
+        onPointerCancel={() => {
+          swipe.current = null;
+        }}
         data-decoded={decoded || undefined}
         className={`note-wall relative select-none rounded-2xl ${
-          inBook
-            ? 'min-h-[19rem] md:min-h-[22rem]'
+          book
+            ? 'grid min-h-[23rem] touch-pan-y md:min-h-[24rem]'
             : 'min-h-64 bg-[var(--raised)] shadow-[inset_0_0_0_1px_var(--line)]'
         }`}
       >
-        <div className={`note-wall-digits ${padding}`}>
-          <Notes notes={all} show="digits" inBook={inBook} />
-        </div>
+        {turning ? (
+          <div className="note-wall-turning grid">
+            <TurningPages
+              {...turning}
+              key={turning.key}
+              show={decoded ? 'letters' : 'digits'}
+              isSpread={book.isSpread}
+            />
+          </div>
+        ) : (
+          <div className="note-wall-digits">{renderNotes('digits')}</div>
+        )}
         <div
           ref={redRef}
           className={`pointer-events-none absolute left-0 top-0 ${decoded ? 'opacity-0' : ''}`}
@@ -178,10 +201,12 @@ export default function NoteWall({ notes, decoded, inBook = false }) {
         </div>
         <div
           ref={sheetRef}
-          className="note-wall-sheet absolute inset-0 overflow-hidden rounded-2xl"
+          className={`note-wall-sheet absolute inset-0 overflow-hidden rounded-2xl ${
+            turning ? 'invisible' : ''
+          }`}
         >
-          <div ref={lettersRef} className={`origin-top-left ${padding}`}>
-            <Notes notes={all} show="letters" inBook={inBook} />
+          <div ref={lettersRef} className="origin-top-left">
+            {renderNotes('letters')}
           </div>
         </div>
         <div
