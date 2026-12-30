@@ -183,5 +183,20 @@
     "width": 506,
     "height": 492,
     "color": "#f0e9dc"
+  },
+  "TraNguyenHeadshot": {
+    "width": 1024,
+    "height": 1280,
+    "color": "#716953"
+  },
+  "TraPhoto2": {
+    "width": 604,
+    "height": 806,
+    "color": "#836f66"
+  },
+  "TraPhoto3": {
+    "width": 1930,
+    "height": 2412,
+    "color": "#b68e7f"
   }
 }

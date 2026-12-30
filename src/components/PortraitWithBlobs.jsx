@@ -20,19 +20,19 @@ const MAX_STRETCH = 0.2;
 // idle:   gentle bob (px), size change (1 = no change) and seconds per cycle
 const BLOBS = [
   {
-    className: 'h-40 w-40 bg-[#e2c49c] blur-xl',
+    className: 'h-20 w-20 sm:h-28 sm:w-28 md:h-40 md:w-40 bg-[#e2c49c] blur-lg md:blur-xl',
     home: { x: -0.263, y: -0.31 },
     spring: { stiffness: 110, damping: 11, mass: 0.8 },
     idle: { bob: -14, scale: 1.08, duration: 5 },
   },
   {
-    className: 'h-52 w-52 bg-[#b9bbb4] blur-2xl',
+    className: 'h-28 w-28 sm:h-36 sm:w-36 md:h-52 md:w-52 bg-[#b9bbb4] blur-xl md:blur-2xl',
     home: { x: 0.233, y: 0.302 },
     spring: { stiffness: 80, damping: 12, mass: 1 },
     idle: { bob: 12, scale: 1.07, duration: 6 },
   },
   {
-    className: 'h-36 w-36 bg-[#b9bd8f] blur-xl',
+    className: 'h-20 w-20 sm:h-24 sm:w-24 md:h-36 md:w-36 bg-[#b9bd8f] blur-lg md:blur-xl',
     home: { x: 0.172, y: -0.112 },
     spring: { stiffness: 140, damping: 11, mass: 0.7 },
     idle: { bob: -16, scale: 1.1, duration: 4.5 },
@@ -64,7 +64,10 @@ function Blob({ className, home, spring, idle, cursorX, cursorY, active, width, 
   const scaleY = useTransform(() => 1 - stretch.get() * 0.6);
 
   return (
-    <Motion.div className="pointer-events-none absolute left-1/2 top-1/2 z-[1]" style={{ x, y }}>
+    <Motion.div
+      className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-0 w-0"
+      style={{ x, y }}
+    >
       <div className="-translate-x-1/2 -translate-y-1/2 w-fit">
         <Motion.div
           animate={still ? { y: 0, scale: 1 } : { y: [0, idle.bob, 0], scale: [1, idle.scale, 1] }}
@@ -95,8 +98,7 @@ export default function PortraitWithBlobs() {
   useEffect(() => {
     const container = containerRef.current;
     const observer = new ResizeObserver(([entry]) => {
-      // Zero while the portrait is hidden on small screens
-      if (entry.contentRect.width > 0) width.set(entry.contentRect.width);
+      width.set(entry.contentRect.width);
     });
     observer.observe(container);
     return () => observer.disconnect();

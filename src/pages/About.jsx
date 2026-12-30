@@ -1,8 +1,8 @@
 import { ArrowDownToLine } from 'lucide-react';
-import Headshot from '../assets/TraNguyenHeadshot.jpg';
 import { Glass } from 'open-glass-ui';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PhotoStack from '../components/PhotoStack';
 import Reveal from '../components/motion/Reveal';
 import RevealPage from '../components/motion/RevealPage';
 import RevealTitle from '../components/motion/RevealTitle';
@@ -44,20 +44,9 @@ export default function About() {
           items-center md:items-center justify-between gap-10
         "
         >
-          {/* Image Block with Gradient Overlay (comes first on mobile) */}
-          <Reveal className="order-1 md:order-2 w-full md:w-[25rem] flex-shrink-0 relative rounded-[2rem] overflow-hidden shadow-md">
-            <img
-              src={Headshot}
-              alt="Tra Nguyen"
-              className="w-full h-full object-cover rounded-[2rem]"
-            />
-            <div
-              className="absolute inset-0 pointer-events-none rounded-[2rem]"
-              style={{
-                background:
-                  'linear-gradient(180deg, #6B6C69 0%, rgba(107,108,105,0) 22.6%, rgba(107,108,105,0) 74.52%, #6B6C69 100%)',
-              }}
-            />
+          {/* Photos come first on mobile */}
+          <Reveal className="order-1 md:order-2 w-full md:w-[25rem] flex-shrink-0">
+            <PhotoStack />
           </Reveal>
 
           {/* Text Block (comes second on mobile, left on desktop) */}

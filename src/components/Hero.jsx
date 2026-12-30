@@ -29,12 +29,12 @@ export default function Hero() {
           className="
       flex flex-col md:flex-row
       items-center md:items-center
-      gap-[5.1875rem]
+      gap-10 md:gap-[5.1875rem]
       w-fit
     "
         >
           {/* Left: Image block */}
-          <Reveal className="hidden md:block flex-shrink-0 w-[24rem] md:w-[26rem] lg:w-[29rem]">
+          <Reveal className="flex-shrink-0 w-[15rem] sm:w-[20rem] md:w-[26rem] lg:w-[29rem]">
             <PortraitWithBlobs />
           </Reveal>
 
@@ -42,7 +42,7 @@ export default function Hero() {
           <div className="flex flex-col items-start gap-6 w-full max-w-[25.1875rem] min-w-[12rem] text-left">
             <RevealTitle className="serif-title text-black">Tra Nguyen</RevealTitle>
             <Reveal as="p" className="text-rg-sm-normal text-black">
-              A multidisciplinary designer pursuing an Master's in Human - Computer Interaction +
+              A multidisciplinary designer pursuing a Master's in Human - Computer Interaction +
               Design at the University of Washington.
             </Reveal>
             <Reveal className="flex gap-4 items-center">
