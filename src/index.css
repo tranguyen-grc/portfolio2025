@@ -64,6 +64,11 @@ body::after {
   mask-composite: intersect;
 }
 
+/* Case studies keep the color wash but drop the grid */
+body:has([data-case-study])::after {
+  display: none;
+}
+
 .text-black {
   color: var(--text-black);
 }
@@ -247,6 +252,25 @@ body::after {
       font-size: 1rem;
       line-height: 1.5rem;
     }
+  }
+}
+
+/* Case study headings: serif, the same size on every screen */
+@layer components {
+  .case-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 350;
+    letter-spacing: -0.035em;
+  }
+
+  .case-heading {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: -0.03em;
   }
 }
 

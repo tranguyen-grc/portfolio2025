@@ -1,0 +1,74 @@
+import { useEffect, useState } from 'react';
+
+// A section becomes current once its top passes this fraction of the window height
+const ACTIVE_LINE = 0.35;
+
+// Fixed table of contents at the left edge of the window. Hidden below 1200px, where there is no gutter.
+export default function SectionMenu({ sections, accentClass }) {
+  const [activeId, setActiveId] = useState(null);
+
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * ACTIVE_LINE;
+      const current = sections.findLast(
+        ({ id }) => document.getElementById(id)?.getBoundingClientRect().top <= line,
+      );
+      setActiveId(current?.id ?? null);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [sections]);
+
+  const handleClick = (e, id) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    e.preventDefault();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    // Keyboard users continue from the section they jumped to
+    section.focus({ preventScroll: true });
+  };
+
+  const activeIndex = sections.findIndex(({ id }) => id === activeId);
+
+  return (
+    <nav
+      aria-label="Case study sections"
+      className="fixed left-6 top-40 z-10 hidden w-40 min-[1200px]:block"
+    >
+      {/* Marker line: as tall as one item, and moved down by whole items plus their gaps */}
+      <span
+        aria-hidden="true"
+        className={`absolute -left-3 top-0 h-[1.5625rem] w-0.5 rounded-full bg-current transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none ${accentClass} ${
+          activeIndex < 0 ? 'opacity-0' : ''
+        }`}
+        style={{ transform: `translateY(calc(${Math.max(activeIndex, 0)} * (100% + 0.5rem)))` }}
+      />
+      <ul className="flex flex-col gap-2">
+        {sections.map(({ id, label }) => {
+          const isActive = id === activeId;
+          return (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                onClick={(e) => handleClick(e, id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`text-sm-normal block py-0.5 transition-colors duration-200 ${
+                  isActive ? accentClass : 'text-[#6f7168] hover:text-[#232323]'
+                }`}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

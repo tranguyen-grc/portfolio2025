@@ -1,0 +1,43 @@
+import Reveal from './Reveal';
+
+// Shared frame for every case study visual: gray panel, thin border, optional label and caption.
+// width and height are the image's own pixel size. They reserve its space before it loads, so
+// the page doesn't shift while scrolling to a section.
+// Pass children to frame something other than a single image, such as a video.
+export default function MediaFrame({
+  src,
+  alt,
+  width,
+  height,
+  label,
+  caption,
+  priority = false,
+  className = '',
+  children,
+}) {
+  return (
+    <Reveal
+      as="figure"
+      className={`flex flex-col overflow-hidden rounded-2xl border border-[#d1d2cc]/70 bg-[#efefeb] p-3 ${className}`}
+    >
+      {label && (
+        <p className="text-tiny-normal px-1 pb-3 uppercase tracking-wider text-[#6f7168]">
+          {label}
+        </p>
+      )}
+      {children ?? (
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          className="h-auto w-full rounded-lg"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+        />
+      )}
+      {caption && <figcaption className="px-1 pb-1 pt-4 text-rg-sm-normal">{caption}</figcaption>}
+    </Reveal>
+  );
+}
