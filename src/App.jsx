@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { GlassSystemProvider } from 'open-glass-ui';
 import Work from './pages/Work';
 import Archive from './pages/Fun';
 import About from './pages/About';
 import NotFound from './pages/NotFound';
+import { preloadPhotos } from './components/photos';
 import { useTheme } from './theme';
 import ScrollToTop from './components/ScrollToTop';
 import Bespoke from './pages/BespokeApp';
@@ -26,6 +28,16 @@ const glassThemes = {
 
 function App() {
   const theme = useTheme();
+
+  // Once the first page has loaded, fetch the About photos so they're ready when it opens
+  useEffect(() => {
+    if (document.readyState === 'complete') {
+      preloadPhotos();
+      return;
+    }
+    window.addEventListener('load', preloadPhotos, { once: true });
+    return () => window.removeEventListener('load', preloadPhotos);
+  }, []);
 
   return (
     <GlassSystemProvider theme={glassThemes[theme]}>

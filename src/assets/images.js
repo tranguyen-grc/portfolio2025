@@ -28,5 +28,15 @@ export function getImage(name) {
   };
 }
 
+// Fetches an image ahead of time. `sizes` should match the <img> that will show it.
+export function preloadImage(name, sizes) {
+  const { src, srcSet } = getImage(name);
+  const image = new Image();
+  image.fetchPriority = 'low';
+  image.sizes = sizes;
+  image.srcset = srcSet;
+  image.src = src;
+}
+
 // The image's average color, for a placeholder while it loads
 export const getImageColor = (name) => manifest[name].color;

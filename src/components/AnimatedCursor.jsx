@@ -10,6 +10,10 @@ const HAND = { src: hand, x: 5, y: 2 };
 const SCALE = 1 / 2;
 const SIZE = 64 * SCALE;
 const CLICKABLE = 'a, button, [data-draggable]';
+// Embedded pages, such as the Spotify player, show their own cursor. The mouse isn't reported while
+// it's inside one, so a [data-embed-shield] over the embed catches it arriving. index.css only
+// keeps the shield up while the animated cursor shows, so hiding the cursor also lets clicks through.
+const isEmbed = (target) => Boolean(target?.closest?.('iframe, [data-embed-shield]'));
 
 // Replaces the mouse cursor with an animated one while mounted. Browsers can't animate a real
 // cursor, so this hides it (see .custom-cursor in index.css) and moves an image in its place.
@@ -29,7 +33,9 @@ export default function AnimatedCursor() {
 
     const root = document.documentElement;
     const cursor = cursorRef.current;
-    const images = [arrowRef.current, handRef.current];
+    const arrowImage = arrowRef.current;
+    const handImage = handRef.current;
+    const images = [arrowImage, handImage];
     let position = null;
 
     const hide = () => {
@@ -40,13 +46,17 @@ export default function AnimatedCursor() {
 
     const showOver = (target) => {
       const isClickable = Boolean(target?.closest?.(CLICKABLE));
-      arrowRef.current.style.opacity = isClickable ? 0 : 1;
-      handRef.current.style.opacity = isClickable ? 1 : 0;
+      arrowImage.style.opacity = isClickable ? 0 : 1;
+      handImage.style.opacity = isClickable ? 1 : 0;
     };
 
     const handleMove = (event) => {
       // Keep the normal cursor until both images have loaded
-      if (event.pointerType !== 'mouse' || images.some((image) => !image.naturalWidth)) {
+      if (
+        event.pointerType !== 'mouse' ||
+        isEmbed(event.target) ||
+        images.some((image) => !image.naturalWidth)
+      ) {
         hide();
         return;
       }
@@ -59,12 +69,14 @@ export default function AnimatedCursor() {
 
     // Scrolling changes what is under a cursor that hasn't moved
     const handleScroll = () => {
-      if (position) showOver(document.elementFromPoint(position.x, position.y));
+      if (!position) return;
+      const target = document.elementFromPoint(position.x, position.y);
+      if (isEmbed(target)) hide();
+      else showOver(target);
     };
 
-    // Embedded pages, such as the Spotify player, show their own cursor
     const handleOver = (event) => {
-      if (event.target.tagName === 'IFRAME') hide();
+      if (isEmbed(event.target)) hide();
     };
 
     window.addEventListener('pointermove', handleMove);

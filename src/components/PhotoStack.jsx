@@ -1,12 +1,7 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { getImage } from '../assets/images';
-
-const PHOTOS = [
-  { image: 'TraPhoto2', alt: 'Tra holding a small character figure in a shop' },
-  { image: 'TraPhoto3', alt: 'Tra in an orange hooded costume, making an OK sign' },
-  { image: 'TraNguyenHeadshot', alt: 'Tra Nguyen' },
-];
+import { getImage, getImageColor } from '../assets/images';
+import { PHOTO_SIZES, PHOTOS } from './photos';
 
 // The three places a photo can hold, back to front. `pile` is where it rests in the stack,
 // `spread` where it lands when the stack opens, and `lift` the spread photo under the cursor.
@@ -51,9 +46,23 @@ export default function PhotoStack() {
   const [order, setOrder] = useState(() => PHOTOS.map(({ image }) => image));
   // Null until a photo first lifts, then its image name, or '' between photos.
   const [lifted, setLifted] = useState(null);
+  // Images that have finished loading. The photos appear together once all of them have.
+  const [loaded, setLoaded] = useState([]);
+  const allLoaded = loaded.length === PHOTOS.length;
   const openedAt = useRef(0);
   const pressedWith = useRef(null);
   const reduceMotion = useReducedMotion();
+
+  const markLoaded = useCallback((image) => {
+    setLoaded((current) => (current.includes(image) ? current : [...current, image]));
+  }, []);
+  // An image from the cache can finish before React attaches onLoad
+  const checkLoaded = useCallback(
+    (img) => {
+      if (img?.complete) markLoaded(img.dataset.name);
+    },
+    [markLoaded],
+  );
 
   // The button covers the photos, so look underneath it for the topmost one.
   const photoAt = (event) =>
@@ -121,17 +130,27 @@ export default function PhotoStack() {
             key={image}
             data-photo={image}
             className="absolute inset-[8%] overflow-hidden rounded-[1.5rem] shadow-[0_10px_30px_rgb(35_35_35/0.18)]"
-            style={{ zIndex: isLifted ? SLOTS.length : slot }}
+            // The photo's own color holds its place until it appears
+            style={{
+              zIndex: isLifted ? SLOTS.length : slot,
+              backgroundColor: getImageColor(image),
+            }}
             initial={false}
             animate={!open ? pile : isLifted ? lift : spread}
             transition={getTransition(delay)}
           >
             <img
+              ref={checkLoaded}
+              data-name={image}
+              // Before the sources, so the browser picks the right one first time
+              sizes={PHOTO_SIZES}
               {...getImage(image)}
-              sizes="(min-width: 768px) 340px, 80vw"
               alt={alt}
-              className="h-full w-full object-cover"
-              decoding="async"
+              onLoad={() => markLoaded(image)}
+              onError={() => markLoaded(image)}
+              className={`h-full w-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${
+                allLoaded ? '' : 'opacity-0'
+              }`}
             />
           </Motion.div>
         );

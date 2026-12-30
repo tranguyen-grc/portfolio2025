@@ -514,8 +514,35 @@ body:has([data-case-study])::after {
   font-family: 'General Sans', sans-serif;
 }
 
+/* Slider for browsing the Fun page on touch screens. The tall box makes it easy to grab. */
+.row-slider {
+  height: 2.75rem;
+  appearance: none;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 4px no-repeat;
+}
+
+.row-slider::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  appearance: none;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.row-slider::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
 /* Set by AnimatedCursor while its image stands in for the real cursor */
 .custom-cursor,
 .custom-cursor * {
   cursor: none !important;
+}
+
+html:not(.custom-cursor) [data-embed-shield] {
+  pointer-events: none;
 }

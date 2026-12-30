@@ -164,7 +164,11 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
       </div>
 
       {/* Spotify's player appears here after the first play */}
-      <div ref={containerRef} className="mt-2.5 overflow-hidden rounded-xl empty:hidden" />
+      <div className="relative">
+        <div ref={containerRef} className="mt-2.5 overflow-hidden rounded-xl empty:hidden" />
+        {/* Lets AnimatedCursor notice the mouse reaching the player */}
+        <div data-embed-shield="" className="absolute inset-0" />
+      </div>
     </div>
   );
 }
