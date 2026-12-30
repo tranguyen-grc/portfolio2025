@@ -1,5 +1,6 @@
 import { ArrowDownToLine } from 'lucide-react';
 import Headshot from '../assets/TraNguyenHeadshot.jpg';
+import { Glass } from 'open-glass-ui';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -105,19 +106,18 @@ export default function About() {
           <a
             href="/TraNguyenResume.pdf"
             download
-            className="group inline-flex items-center gap-2 px-4 py-2 border-2 cursor-pointer w-fit transition-all duration-300 ease-in-out hover:scale-[1.015]"
-            style={{
-              borderRadius: '2rem',
-              border: '2px solid var(--text-mediumgray)',
-              background: 'var(--bg-gray30)',
-            }}
+            className="group inline-block rounded-[2rem] cursor-pointer w-fit transition-all duration-300 ease-in-out hover:scale-[1.015]"
           >
-            <span className="text-darkgray transition-opacity duration-200 group-hover:opacity-80">
-              <ArrowDownToLine size={16} />
-            </span>
-            <span className="text-rg-sm-normal transition-colors duration-200 group-hover:text-black">
-              Resume
-            </span>
+            <Glass
+              as="span"
+              interactive
+              className="inline-flex items-center gap-2 rounded-[2rem] px-[1.125rem] py-2.5"
+            >
+              <span className="text-darkgray transition-opacity duration-200 group-hover:opacity-80">
+                <ArrowDownToLine size={16} />
+              </span>
+              <span className="text-rg-sm-normal text-black">Resume</span>
+            </Glass>
           </a>
         </div>
       </section>

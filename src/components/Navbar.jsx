@@ -1,21 +1,18 @@
 import { NavLink, Link } from 'react-router-dom';
+import { Glass } from 'open-glass-ui';
 
 export default function Navbar() {
   return (
     <header className="sticky top-4 z-50 px-8 sm:px-12 lg:px-16">
-      <nav
-        className={`
+      <Glass
+        as="nav"
+        className="
+          rounded-[2rem]
           flex items-center justify-between flex-shrink-0
           w-full max-w-[51.6875rem]
-          px-8 py-[0.5rem] sm:py-[1rem]
-          mx-auto mt-6 backdrop-blur-md
-        `}
-        style={{
-          borderRadius: '2rem',
-          border: '2px solid var(--text-mediumgray)',
-          background: 'var(--bg-gray30)',
-          backdropFilter: 'blur(2.75px)',
-        }}
+          px-[2.125rem] py-[0.625rem] sm:py-[1.125rem]
+          mx-auto mt-6
+        "
       >
         {/* Logo */}
         <Link
@@ -42,7 +39,7 @@ export default function Navbar() {
               to={item.to}
               className={({ isActive }) =>
                 `transition-all duration-200 ease-in-out ${
-                  isActive ? 'text-darkgray' : 'hover:text-[#232323] hover:scale-105'
+                  isActive ? 'text-[#50524b]' : 'hover:text-[#232323] hover:scale-105'
                 }`
               }
             >
@@ -50,7 +47,7 @@ export default function Navbar() {
             </NavLink>
           ))}
         </div>
-      </nav>
+      </Glass>
     </header>
   );
 }

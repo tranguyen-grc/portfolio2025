@@ -1,3 +1,5 @@
+@layer theme, base, ogui, components, utilities;
+@import 'open-glass-ui/styles.css' layer(ogui);
 @import 'tailwindcss';
 
 :root {
@@ -18,10 +20,48 @@
   --bg-lightgray: #ececec;
   --bg-gray30: rgba(209, 210, 204, 0.4);
   --bg-sli: #dae9d4;
+
+  /* Page backdrop: olive is RGB channels, so each use can set its own opacity */
+  --backdrop-olive: 139 141 104;
+  --backdrop-grid-size: 28px;
 }
 
 body {
   background-color: var(--bg-white);
+}
+
+/* Page backdrop: a soft color wash with a faint grid on top.
+   Fixed to the viewport, so it stays still while the page scrolls. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--backdrop-olive) / 0.13) 0%,
+    rgb(var(--backdrop-olive) / 0.03) 30%,
+    rgb(var(--backdrop-olive) / 0.03) 65%,
+    rgb(var(--backdrop-olive) / 0.18) 100%
+  );
+}
+
+body::after {
+  background-image:
+    linear-gradient(to right, rgb(var(--backdrop-olive) / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--backdrop-olive) / 0.07) 1px, transparent 1px);
+  background-size: var(--backdrop-grid-size) var(--backdrop-grid-size);
+  background-position: center top;
+  /* Fade the grid out toward all four edges */
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent),
+    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  mask-composite: intersect;
 }
 
 .text-black {
