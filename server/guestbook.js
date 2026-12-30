@@ -17,7 +17,8 @@ const newestFirst = (notes) => notes.sort((a, b) => b.date.localeCompare(a.date)
 //   GET    approved notes, or with the password and ?review, the waiting ones too
 //   POST   leave a note, which waits for approval
 //   PATCH  approve or delete a note, with the password
-export function createGuestbook({ store, password }) {
+// `notify`, if given, is called with each new note and a link to the review page.
+export function createGuestbook({ store, password, notify }) {
   // Visitors are told apart by a scrambled address, so no real ones are stored
   const visitorKey = (request, action) => {
     const address =
@@ -71,7 +72,12 @@ export function createGuestbook({ store, password }) {
       if ((await store.count('pending')) >= MAX_PENDING) {
         return reply(503, { error: 'The guestbook is full right now. Try again another day.' });
       }
-      await store.add({ id: randomUUID(), name, text, date: new Date().toISOString() });
+      const note = { id: randomUUID(), name, text, date: new Date().toISOString() };
+      await store.add(note);
+      // The note is already saved, so a failed email shouldn't look like a failed note
+      await notify?.(note, new URL('/guestbook/review', request.url).href).catch((error) =>
+        console.error('Guestbook email:', error),
+      );
       return reply(201, { ok: true });
     },
 
@@ -94,6 +100,26 @@ export function createGuestbook({ store, password }) {
       console.error('Guestbook:', error);
       return reply(500, { error: 'Something went wrong. Try again in a bit.' });
     }
+  };
+}
+
+// Emails each new note through Resend. Its shared sender address only delivers to the email that
+// the Resend account was made with, which is all this needs.
+export function createEmailer(apiKey, to) {
+  return async ({ name, text }, reviewUrl) => {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Guestbook <onboarding@resend.dev>',
+        to,
+        subject: `New guestbook note from ${name}`,
+        text: `${name} wrote:\n\n${text}\n\nApprove or delete it:\n${reviewUrl}`,
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok)
+      throw new Error(`Resend answered ${response.status}: ${await response.text()}`);
   };
 }
 
