@@ -1,6 +1,6 @@
 import DrawnArrow from './DrawnArrow';
 import FollowUp from './FollowUp';
-import Reveal from './Reveal';
+import Reveal from '../motion/Reveal';
 
 // The text version of BeforeAfter: what testing showed on the left, an arrow, and the change
 // it led to on the right. On small screens the two stack and the arrow points down.

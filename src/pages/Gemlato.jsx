@@ -9,16 +9,8 @@ import InsightList from '../components/caseStudy/InsightList';
 import ProcessSteps from '../components/caseStudy/ProcessSteps';
 import TagList from '../components/caseStudy/TagList';
 import TaskCards from '../components/caseStudy/TaskCards';
-import Reveal from '../components/caseStudy/Reveal';
-import gemlatoHero from '../assets/gemlato/gemlatoHero.jpg';
-import problem1 from '../assets/gemlato/problem1.jpg';
-import problem2 from '../assets/gemlato/problem2.jpg';
-import problem3 from '../assets/gemlato/problem3.jpg';
-import problem4 from '../assets/gemlato/problem4.jpg';
-import fix1 from '../assets/gemlato/fix1.jpg';
-import fix2 from '../assets/gemlato/fix2.jpg';
-import fix3 from '../assets/gemlato/fix3.jpg';
-import fix4 from '../assets/gemlato/fix4.jpg';
+import Reveal from '../components/motion/Reveal';
+import { getImage } from '../assets/images';
 
 const accentClass = 'text-gemlato';
 
@@ -145,67 +137,51 @@ const taskFlows = [
 const iterations = [
   {
     before: {
-      src: problem1,
+      ...getImage('gemlato/problem1'),
       alt: 'Low-fidelity flavors shop page',
       caption: 'Users confused the flavors shop pages.',
-      width: 506,
-      height: 342,
     },
     after: {
-      src: fix1,
+      ...getImage('gemlato/fix1'),
       alt: 'Updated navigation label to Order Online',
       caption: 'Renaming Shop to Order Online',
-      width: 506,
-      height: 342,
     },
   },
   {
     before: {
-      src: problem2,
+      ...getImage('gemlato/problem2'),
       alt: 'Button state prototype',
       caption: 'Some button states were hard to decipher.',
-      width: 506,
-      height: 342,
     },
     after: {
-      src: fix4,
+      ...getImage('gemlato/fix4'),
       alt: 'Expanded disabled button state colors',
       caption: 'Expanding our design system colors to better communicate disabled states',
-      width: 506,
-      height: 342,
     },
   },
   {
     before: {
-      src: problem3,
+      ...getImage('gemlato/problem3'),
       alt: 'Flavor menu page',
       caption: 'Users had difficulty finding a specific flavor in the menu.',
-      width: 506,
-      height: 342,
     },
     after: {
-      src: fix3,
+      ...getImage('gemlato/fix3'),
       alt: 'Alphabetized flavor grid',
       caption: "Sorting the flavors alphabetically to match users' mental model",
-      width: 506,
-      height: 342,
     },
   },
   {
     before: {
-      src: problem4,
+      ...getImage('gemlato/problem4'),
       alt: 'Inconsistent flavor icons',
       caption: 'Some users were confused about inconsistent icons.',
-      width: 506,
-      height: 342,
     },
     after: {
-      src: fix2,
+      ...getImage('gemlato/fix2'),
       alt: 'Standardized flavor and allergen tags',
       caption:
         'Standardizing flavor and allergen icons, then turning them into tags to minimize confusion',
-      width: 506,
-      height: 342,
     },
   },
 ];
@@ -221,7 +197,7 @@ export default function Gemlato() {
       subtitle="Leading a research-driven redesign for a local artisanal gelato shop."
       details={projectDetails}
       skills={skills}
-      hero={{ src: gemlatoHero, alt: 'Gemlato web app mockup', width: 1920, height: 1080 }}
+      hero={{ ...getImage('gemlato/gemlatoHero'), alt: 'Gemlato web app mockup' }}
     >
       <CaseSection id="overview" title="Overview" accentClass={accentClass}>
         <div className="flex flex-col gap-[1.5rem]">

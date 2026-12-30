@@ -1,4 +1,4 @@
-import Reveal from './Reveal';
+import Reveal from '../motion/Reveal';
 
 // Tinted card for a single line of larger text, such as a quote or a guiding question
 export default function TintCard({ as = 'p', tintClass, children }) {

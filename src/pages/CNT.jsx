@@ -4,12 +4,8 @@ import DownloadPanel from '../components/caseStudy/DownloadPanel';
 import FeatureCards from '../components/caseStudy/FeatureCards';
 import InsightList from '../components/caseStudy/InsightList';
 import TintCard from '../components/caseStudy/TintCard';
-import Reveal from '../components/caseStudy/Reveal';
-import cntHero from '../assets/cnt/CNTBanner.png';
-import cnt1 from '../assets/cnt/CNT1.jpg';
-import cnt2 from '../assets/cnt/CNT2.jpg';
-import cnt3 from '../assets/cnt/CNT3.jpg';
-import cnt4 from '../assets/cnt/CNT4.jpg';
+import Reveal from '../components/motion/Reveal';
+import { getImage } from '../assets/images';
 
 const accentClass = 'text-cnt';
 
@@ -102,36 +98,28 @@ const features = [
     title: 'Fragments',
     description:
       'A gallery of memories, quotes, voice recordings, photographs, and anecdotes that encourages contribution without requiring complete narratives.',
-    image: cnt1,
-    width: 506,
-    height: 492,
+    image: getImage('cnt/CNT1'),
     tintClass: tints.cream,
   },
   {
     title: 'Identity Through Relationships',
     description:
       'Patterns across memories reveal how someone existed within their family. Identity becomes something that emerges collectively rather than individually.',
-    image: cnt2,
-    width: 506,
-    height: 492,
+    image: getImage('cnt/CNT2'),
     tintClass: tints.pink,
   },
   {
     title: 'A Day in Their Life',
     description:
       'An experience that reconstructs a typical day from many small memories, answering questions like: “What did mornings look like?” “What routines defined them?”',
-    image: cnt3,
-    width: 506,
-    height: 492,
+    image: getImage('cnt/CNT3'),
     tintClass: tints.taupe,
   },
   {
     title: 'Contradictions',
     description:
       'People are rarely remembered consistently. Rather than resolving contradictions, the design presents them as evidence of a multifaceted identity.',
-    image: cnt4,
-    width: 506,
-    height: 492,
+    image: getImage('cnt/CNT4'),
     tintClass: tints.sage,
   },
 ];
@@ -147,7 +135,7 @@ export default function CNT() {
       subtitle="Iterating with AI to design a more human way of representing people."
       details={projectDetails}
       skills={skills}
-      hero={{ src: cntHero, alt: 'Chuyen Nha Toi web app mockup', width: 1280, height: 800 }}
+      hero={{ ...getImage('cnt/CNTBanner'), alt: 'Chuyen Nha Toi web app mockup' }}
     >
       <CaseSection id="overview" title="Overview" accentClass={accentClass}>
         <div className="flex flex-col gap-[1.5rem]">

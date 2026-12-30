@@ -1,9 +1,16 @@
-// src/pages/NotFound.jsx
+import Reveal from '../components/motion/Reveal';
+import RevealPage from '../components/motion/RevealPage';
+import RevealTitle from '../components/motion/RevealTitle';
+
 export default function NotFound() {
   return (
-    <div style={{ padding: '2rem', textAlign: 'center' }}>
-      <h1 style={{ fontSize: '2rem', color: '#e11d48' }}>404 - Page Not Found</h1>
-      <p>The page you're looking for doesn't exist.</p>
-    </div>
+    <RevealPage>
+      <div className="p-8 text-center">
+        <RevealTitle className="serif-title mb-3 text-black">404 - Page Not Found</RevealTitle>
+        <Reveal as="p" className="text-rg-sm-normal text-black">
+          The page you're looking for doesn't exist.
+        </Reveal>
+      </div>
+    </RevealPage>
   );
 }

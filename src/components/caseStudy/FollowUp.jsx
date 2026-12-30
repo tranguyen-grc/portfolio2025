@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { motion as Motion } from 'framer-motion';
-import { EASE_OUT, RevealDelayContext } from './revealQueue';
+import { EASE_OUT, RevealDelayContext } from '../motion/revealQueue';
 
 const variants = {
   hidden: { opacity: 0, x: -12 },

@@ -1,4 +1,4 @@
-import Reveal from './Reveal';
+import Reveal from '../motion/Reveal';
 
 // One panel split into cells by hairlines, each with an icon on a small tinted tile.
 // The lines are the panel's own background showing through 1px gaps between cells.

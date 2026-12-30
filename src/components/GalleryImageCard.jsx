@@ -1,6 +1,18 @@
+import { useCallback, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { getImage, getImageColor } from '../assets/images';
 
-export default function GalleryImageCard({ src, title, tags = [], href, priority = false }) {
+// Matches the gallery's one, two and three column layouts
+const SIZES = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
+
+export default function GalleryImageCard({ image, title, tags = [], href }) {
+  const [loaded, setLoaded] = useState(false);
+
+  // An image from the cache can finish before React attaches onLoad
+  const checkLoaded = useCallback((img) => {
+    if (img?.complete) setLoaded(true);
+  }, []);
+
   return (
     <a
       href={href}
@@ -8,14 +20,23 @@ export default function GalleryImageCard({ src, title, tags = [], href, priority
       rel="noopener noreferrer"
       className="mb-3 break-inside-avoid block w-full cursor-pointer group"
     >
-      <div className="relative w-full rounded-[0.75rem] overflow-hidden" style={{ minHeight: '180px' }}>
+      {/* The image's own color holds its place until it has loaded */}
+      <div
+        className="relative w-full rounded-[0.75rem] overflow-hidden"
+        style={{ backgroundColor: loaded ? undefined : getImageColor(image) }}
+      >
         <img
-          src={src}
+          ref={checkLoaded}
+          {...getImage(image)}
+          sizes={SIZES}
           alt={title}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
+          loading="lazy"
           decoding="async"
-          className="w-full h-auto object-contain rounded-[0.75rem] transition-transform duration-300 group-hover:scale-[1.01]"
+          onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
+          className={`w-full h-auto rounded-[0.75rem] transition-[opacity,transform] duration-500 group-hover:scale-[1.01] motion-reduce:transition-none ${
+            loaded ? '' : 'opacity-0'
+          }`}
         />
 
         {/* Top-right arrow */}

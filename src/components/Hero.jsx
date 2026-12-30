@@ -1,6 +1,8 @@
 import linkedin from '../assets/linkedin.svg';
 import behance from '../assets/behance.svg';
 import email from '../assets/email.svg';
+import Reveal from './motion/Reveal';
+import RevealTitle from './motion/RevealTitle';
 import PortraitWithBlobs from './PortraitWithBlobs';
 
 export default function Hero() {
@@ -32,18 +34,18 @@ export default function Hero() {
     "
         >
           {/* Left: Image block */}
-          <div className="hidden md:block flex-shrink-0 w-[24rem] md:w-[26rem] lg:w-[29rem]">
+          <Reveal className="hidden md:block flex-shrink-0 w-[24rem] md:w-[26rem] lg:w-[29rem]">
             <PortraitWithBlobs />
-          </div>
+          </Reveal>
 
           {/* Right: Text block */}
           <div className="flex flex-col items-start gap-6 w-full max-w-[25.1875rem] min-w-[12rem] text-left">
-            <h1 className="heading-h4 text-black">Tra Nguyen</h1>
-            <p className="text-lg-normal text-darkgray">
+            <RevealTitle className="serif-title text-black">Tra Nguyen</RevealTitle>
+            <Reveal as="p" className="text-rg-sm-normal text-black">
               A multidisciplinary designer pursuing an Master's in Human - Computer Interaction +
               Design at the University of Washington.
-            </p>
-            <div className="flex gap-4 items-center">
+            </Reveal>
+            <Reveal className="flex gap-4 items-center">
               <a
                 href="https://www.linkedin.com/in/nguyen-tra/"
                 target="_blank"
@@ -61,7 +63,7 @@ export default function Hero() {
               <a href="mailto:chiptra292@gmail.com">
                 <img src={email} alt="Email" className="w-5 h-5" />
               </a>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

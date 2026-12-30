@@ -1,6 +1,6 @@
 import DrawnArrow from './DrawnArrow';
 import FollowUp from './FollowUp';
-import Reveal from './Reveal';
+import Reveal from '../motion/Reveal';
 
 // One panel per change: the problem on the left, an arrow, and its fix on the right.
 // On small screens the two stack and the arrow points down. They play in that order too.
@@ -30,13 +30,15 @@ export default function BeforeAfter({ pairs, accentClass }) {
   );
 }
 
-function Side({ src, alt, width, height, caption, label, labelClass, children }) {
+function Side({ src, srcSet, alt, width, height, caption, label, labelClass, children }) {
   return (
     <figure>
       <p className={`text-tiny-normal pb-3 uppercase tracking-wider ${labelClass}`}>{label}</p>
       <div className="relative">
         <img
           src={src}
+          srcSet={srcSet}
+          sizes="(min-width: 768px) 400px, 92vw"
           alt={alt}
           width={width}
           height={height}

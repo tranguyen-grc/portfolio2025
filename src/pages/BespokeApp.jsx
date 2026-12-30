@@ -5,17 +5,8 @@ import CaseStudyLayout from '../components/caseStudy/CaseStudyLayout';
 import IconGrid from '../components/caseStudy/IconGrid';
 import IterationList from '../components/caseStudy/IterationList';
 import MediaFrame from '../components/caseStudy/MediaFrame';
-import Reveal from '../components/caseStudy/Reveal';
-import BespokeHero from '../assets/bespoke.jpg';
-import Hifi1 from '../assets/bespoke/hifi1.png';
-import Hifi2 from '../assets/bespoke/hifi2.png';
-import Hifi3 from '../assets/bespoke/hifi3.png';
-import impactEffort from '../assets/bespoke/impactEffort.png';
-import Midfi from '../assets/bespoke/midfi.png';
-import Slack from '../assets/bespoke/slack.png';
-import Messenger from '../assets/bespoke/messenger.png';
-import Testing1 from '../assets/bespoke/testing1.png';
-import Testing2 from '../assets/bespoke/testing2.png';
+import Reveal from '../components/motion/Reveal';
+import { getImage } from '../assets/images';
 
 const accentClass = 'text-bespoke';
 
@@ -91,25 +82,19 @@ const iterations = [
 
 const outcomes = [
   {
-    src: Hifi1,
+    ...getImage('bespoke/hifi1'),
     alt: 'High-fidelity mockup showing a direct message being sent',
     caption: 'Sending a direct message',
-    width: 2746,
-    height: 1018,
   },
   {
-    src: Hifi2,
+    ...getImage('bespoke/hifi2'),
     alt: 'High-fidelity mockup showing a message server conversation for Maluaka',
     caption: 'Reading a message in a message server (Maluaka)',
-    width: 1584,
-    height: 1016,
   },
   {
-    src: Hifi3,
+    ...getImage('bespoke/hifi3'),
     alt: 'High-fidelity mockup showing message search inside a server',
     caption: 'Searching through a message server',
-    width: 2696,
-    height: 1008,
   },
 ];
 
@@ -124,7 +109,7 @@ export default function BespokeApp() {
       subtitle="Creating structured collaboration for luxury property management"
       details={projectDetails}
       skills={skills}
-      hero={{ src: BespokeHero, alt: 'Bespoke App mockup', width: 2500, height: 1667 }}
+      hero={{ ...getImage('bespoke'), alt: 'Bespoke App mockup' }}
     >
       <CaseSection id="prototype" title="Preview the prototype!" accentClass={accentClass}>
         <MediaFrame>
@@ -195,19 +180,15 @@ export default function BespokeApp() {
           <MediaFrame>
             <div className="grid grid-cols-2 gap-3">
               <img
-                src={Slack}
+                {...getImage('bespoke/slack')}
                 alt="Slack logo"
-                width={241}
-                height={279}
                 className="h-auto w-full rounded-lg"
                 loading="lazy"
                 decoding="async"
               />
               <img
-                src={Messenger}
+                {...getImage('bespoke/messenger')}
                 alt="Messenger logo"
-                width={241}
-                height={279}
                 className="h-auto w-full rounded-lg"
                 loading="lazy"
                 decoding="async"
@@ -218,10 +199,9 @@ export default function BespokeApp() {
 
         <div className="grid grid-cols-1 items-center gap-x-12 gap-y-6 md:grid-cols-2">
           <MediaFrame
-            src={impactEffort}
+            {...getImage('bespoke/impactEffort')}
+            sizes="(min-width: 768px) 400px, 92vw"
             alt="Impact vs. effort matrix"
-            width={1079}
-            height={882}
             className="order-last md:order-none"
           />
 
@@ -242,7 +222,7 @@ export default function BespokeApp() {
           messages remained available for conversations that didn't belong to a specific project.
         </Reveal>
 
-        <MediaFrame src={Midfi} alt="Bespoke mid-fidelity mockups" width={2506} height={1222} />
+        <MediaFrame {...getImage('bespoke/midfi')} alt="Bespoke mid-fidelity mockups" />
 
         <Reveal as="p">
           This approach allowed communication to stay organized naturally without requiring users to
@@ -258,8 +238,16 @@ export default function BespokeApp() {
         </Reveal>
 
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
-          <MediaFrame src={Testing1} alt="Testing insights part 1" width={765} height={527} />
-          <MediaFrame src={Testing2} alt="Testing insights part 2" width={765} height={652} />
+          <MediaFrame
+            {...getImage('bespoke/testing1')}
+            sizes="(min-width: 768px) 400px, 92vw"
+            alt="Testing insights part 1"
+          />
+          <MediaFrame
+            {...getImage('bespoke/testing2')}
+            sizes="(min-width: 768px) 400px, 92vw"
+            alt="Testing insights part 2"
+          />
           <p className="sr-only">
             Usability testing insight boards that informed messaging system iterations.
           </p>

@@ -1,7 +1,7 @@
 import { Glass } from 'open-glass-ui';
 import { ArrowDownToLine } from 'lucide-react';
 
-import Reveal from './Reveal';
+import Reveal from '../motion/Reveal';
 
 // Closing panel with a download link on tinted glass.
 // `tint` should be a dark or saturated color, so the white label stays readable.
@@ -13,7 +13,7 @@ export default function DownloadPanel({ title, description, href, label, tint })
       className="flex flex-col items-center gap-7 rounded-2xl border border-[#dcddd7] bg-[#efefeb] px-8 py-12 text-center"
     >
       <div className="max-w-2xl">
-        <h2 id="download-case-study-heading" className="mb-3 case-heading text-black">
+        <h2 id="download-case-study-heading" className="mb-3 serif-heading text-black">
           {title}
         </h2>
         <p className="text-rg-sm-normal text-black">{description}</p>

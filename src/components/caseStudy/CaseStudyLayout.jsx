@@ -1,19 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import ToTopButton from '../ToTopButton';
 import MediaFrame from './MediaFrame';
 import ProjectDetails from './ProjectDetails';
-import Reveal from './Reveal';
-import { holdReveals, RevealReadyContext } from './revealQueue';
-import RevealTitle from './RevealTitle';
+import Reveal from '../motion/Reveal';
+import RevealPage from '../motion/RevealPage';
+import RevealTitle from '../motion/RevealTitle';
 import SectionMenu from './SectionMenu';
-
-// The title gets this head start, in seconds, before the rest of the page follows
-const TITLE_LEAD = 0.35;
-// Longest wait for the title font, in milliseconds, before starting without it
-const FONT_TIMEOUT = 600;
 
 // Shared shell for every case study: nav, section menu, title block, hero image and footer.
 // `breadcrumb` and `skills` are optional. `hero` takes MediaFrame's props.
@@ -33,26 +28,8 @@ export default function CaseStudyLayout({
     document.title = documentTitle;
   }, [documentTitle]);
 
-  const [ready, setReady] = useState(false);
-
-  // Start once the title font is in, so the title doesn't change shape mid-animation
-  useEffect(() => {
-    let cancelled = false;
-    Promise.race([
-      document.fonts.load('350 2rem Fraunces').catch(() => {}),
-      new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT)),
-    ]).then(() => {
-      if (cancelled) return;
-      holdReveals(TITLE_LEAD);
-      setReady(true);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   return (
-    <RevealReadyContext.Provider value={ready}>
+    <RevealPage>
       <Navbar />
       <SectionMenu sections={sections} accentClass={accentClass} />
 
@@ -65,7 +42,7 @@ export default function CaseStudyLayout({
               </Reveal>
             )}
 
-            <RevealTitle id="case-study-title" className="mb-3 case-title text-black">
+            <RevealTitle id="case-study-title" className="mb-3 serif-title text-black">
               {title}
             </RevealTitle>
 
@@ -89,6 +66,6 @@ export default function CaseStudyLayout({
       <Reveal className="mx-auto max-w-[80rem] px-6 sm:px-10 lg:px-[12.625rem]">
         <Footer />
       </Reveal>
-    </RevealReadyContext.Provider>
+    </RevealPage>
   );
 }

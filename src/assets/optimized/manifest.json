@@ -1,0 +1,187 @@
+{
+  "gallery/2023port": {
+    "width": 1272,
+    "height": 1276,
+    "color": "#b4b5b4"
+  },
+  "gallery/cards": {
+    "width": 1200,
+    "height": 880,
+    "color": "#bec2cb"
+  },
+  "gallery/explorer": {
+    "width": 1280,
+    "height": 853,
+    "color": "#161513"
+  },
+  "gallery/holiday": {
+    "width": 1280,
+    "height": 1280,
+    "color": "#5eb8aa"
+  },
+  "gallery/lux": {
+    "width": 1280,
+    "height": 853,
+    "color": "#2c2a45"
+  },
+  "gallery/mage": {
+    "width": 1280,
+    "height": 960,
+    "color": "#313134"
+  },
+  "gallery/planner": {
+    "width": 1280,
+    "height": 1280,
+    "color": "#c0b098"
+  },
+  "gallery/portrait": {
+    "width": 1280,
+    "height": 1280,
+    "color": "#435c5d"
+  },
+  "gallery/poster": {
+    "width": 1280,
+    "height": 853,
+    "color": "#b7a29f"
+  },
+  "gallery/ps": {
+    "width": 1024,
+    "height": 1280,
+    "color": "#242232"
+  },
+  "gallery/soot": {
+    "width": 1096,
+    "height": 1091,
+    "color": "#dad5d4"
+  },
+  "gallery/wedding": {
+    "width": 853,
+    "height": 1280,
+    "color": "#d1c0b6"
+  },
+  "bespoke": {
+    "width": 2500,
+    "height": 1667,
+    "color": "#c0cbcd"
+  },
+  "bespoke/hifi1": {
+    "width": 2746,
+    "height": 1018,
+    "color": "#a7acaa"
+  },
+  "bespoke/hifi2": {
+    "width": 1584,
+    "height": 1016,
+    "color": "#babeba"
+  },
+  "bespoke/hifi3": {
+    "width": 2696,
+    "height": 1008,
+    "color": "#b7b8b6"
+  },
+  "bespoke/midfi": {
+    "width": 2506,
+    "height": 1222,
+    "color": "#b6b6b6"
+  },
+  "bespoke/testing1": {
+    "width": 765,
+    "height": 527,
+    "color": "#eef0f3"
+  },
+  "bespoke/testing2": {
+    "width": 765,
+    "height": 652,
+    "color": "#f4f3f7"
+  },
+  "bespoke/impactEffort": {
+    "width": 1079,
+    "height": 882,
+    "color": "#f8f7f8"
+  },
+  "bespoke/slack": {
+    "width": 241,
+    "height": 279,
+    "color": "#715970"
+  },
+  "bespoke/messenger": {
+    "width": 241,
+    "height": 279,
+    "color": "#91cafe"
+  },
+  "gemlato/gemlatoHero": {
+    "width": 1920,
+    "height": 1080,
+    "color": "#879d97"
+  },
+  "gemlato/gemlatoBanner": {
+    "width": 1920,
+    "height": 828,
+    "color": "#819691"
+  },
+  "gemlato/problem1": {
+    "width": 506,
+    "height": 342,
+    "color": "#f3f1f1"
+  },
+  "gemlato/fix1": {
+    "width": 506,
+    "height": 342,
+    "color": "#e4e2e2"
+  },
+  "gemlato/problem2": {
+    "width": 506,
+    "height": 342,
+    "color": "#f9f9f9"
+  },
+  "gemlato/fix2": {
+    "width": 506,
+    "height": 342,
+    "color": "#d6ccc9"
+  },
+  "gemlato/problem3": {
+    "width": 506,
+    "height": 342,
+    "color": "#e6e6e6"
+  },
+  "gemlato/fix3": {
+    "width": 506,
+    "height": 342,
+    "color": "#ccc0b8"
+  },
+  "gemlato/problem4": {
+    "width": 506,
+    "height": 342,
+    "color": "#fbf7f8"
+  },
+  "gemlato/fix4": {
+    "width": 506,
+    "height": 342,
+    "color": "#ebf3f5"
+  },
+  "cnt/CNTBanner": {
+    "width": 1280,
+    "height": 800,
+    "color": "#9f9b92"
+  },
+  "cnt/CNT1": {
+    "width": 506,
+    "height": 492,
+    "color": "#eae5dd"
+  },
+  "cnt/CNT2": {
+    "width": 506,
+    "height": 492,
+    "color": "#f3efe6"
+  },
+  "cnt/CNT3": {
+    "width": 506,
+    "height": 492,
+    "color": "#231f19"
+  },
+  "cnt/CNT4": {
+    "width": 506,
+    "height": 492,
+    "color": "#f0e9dc"
+  }
+}

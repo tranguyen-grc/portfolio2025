@@ -1,4 +1,4 @@
-import Reveal from './Reveal';
+import Reveal from '../motion/Reveal';
 
 // Separate cards, one per user task, each with its own tint
 export default function TaskCards({ tasks }) {

@@ -255,9 +255,9 @@ body:has([data-case-study])::after {
   }
 }
 
-/* Case study headings: serif, the same size on every screen */
+/* Serif headings, the same size on every screen */
 @layer components {
-  .case-title {
+  .serif-title {
     font-family: 'Fraunces', Georgia, serif;
     font-size: 2rem;
     line-height: 1.2;
@@ -265,7 +265,7 @@ body:has([data-case-study])::after {
     letter-spacing: -0.035em;
   }
 
-  .case-heading {
+  .serif-heading {
     font-family: 'Fraunces', Georgia, serif;
     font-size: 1.4rem;
     line-height: 1.4;

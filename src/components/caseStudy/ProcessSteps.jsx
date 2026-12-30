@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import Reveal from './Reveal';
+import Reveal from '../motion/Reveal';
 import TagList from './TagList';
 
 // Phases side by side with an arrow between them, each listing the methods used in it.

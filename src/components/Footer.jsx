@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="py-[5rem] flex flex-col gap-7 text-black">
       {/* Headline */}
       <div>
-        <h2 className="text-h5 text-black mb-2">Let's connect!</h2>
+        <h2 className="serif-heading text-black mb-2">Let's connect!</h2>
         <p className="text-rg-sm-normal text-black">
           Get in touch for opportunities or just to say hi!
         </p>
