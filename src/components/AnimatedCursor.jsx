@@ -9,7 +9,7 @@ const HAND = { src: hand, x: 5, y: 2 };
 // Shown at half the images' size
 const SCALE = 1 / 2;
 const SIZE = 64 * SCALE;
-const CLICKABLE = 'a, button';
+const CLICKABLE = 'a, button, [data-draggable]';
 
 // Replaces the mouse cursor with an animated one while mounted. Browsers can't animate a real
 // cursor, so this hides it (see .custom-cursor in index.css) and moves an image in its place.
@@ -62,12 +62,19 @@ export default function AnimatedCursor() {
       if (position) showOver(document.elementFromPoint(position.x, position.y));
     };
 
+    // Embedded pages, such as the Spotify player, show their own cursor
+    const handleOver = (event) => {
+      if (event.target.tagName === 'IFRAME') hide();
+    };
+
     window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerover', handleOver);
     window.addEventListener('scroll', handleScroll, { passive: true });
     root.addEventListener('pointerleave', hide);
     window.addEventListener('blur', hide);
     return () => {
       window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerover', handleOver);
       window.removeEventListener('scroll', handleScroll);
       root.removeEventListener('pointerleave', hide);
       window.removeEventListener('blur', hide);

@@ -9,7 +9,7 @@ import RevealPage from '../components/motion/RevealPage';
 import RevealTitle from '../components/motion/RevealTitle';
 
 import { useEffect } from 'react';
-import ToolMenu from '../components/ToolMenu';
+import Sandbox from '../components/sandbox/Sandbox';
 import ToTopButton from '../components/ToTopButton';
 
 export default function About() {
@@ -70,13 +70,10 @@ export default function About() {
           </div>
         </section>
 
-        {/* Tools and skills */}
+        {/* Tools, skills and favorite things */}
         <section className="py-[5rem]">
-          <Reveal as="h2" className="serif-heading mb-8 text-black">
-            Tools + Skills
-          </Reveal>
           <Reveal>
-            <ToolMenu />
+            <Sandbox />
           </Reveal>
         </section>
 
