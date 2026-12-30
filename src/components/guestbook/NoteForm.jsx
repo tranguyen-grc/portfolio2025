@@ -39,7 +39,7 @@ function Field({ label, value, max, onChange, ...input }) {
   );
 }
 
-export default function NoteForm({ onClose }) {
+export default function NoteForm({ autoFocus, onClose }) {
   const [name, setName] = useState('');
   const [text, setText] = useState('');
   const [website, setWebsite] = useState('');
@@ -85,7 +85,7 @@ export default function NoteForm({ onClose }) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <Field label="Name" value={name} max={MAX_NAME} onChange={setName} autoFocus />
+        <Field label="Name" value={name} max={MAX_NAME} onChange={setName} autoFocus={autoFocus} />
         <Field label="Note" value={text} max={MAX_NOTE} onChange={setText} />
       </div>
 

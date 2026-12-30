@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import BackLink from '../components/BackLink';
+import { ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import Guestbook from '../components/guestbook/Guestbook';
 import Navbar from '../components/Navbar';
@@ -19,7 +20,17 @@ export default function GuestbookPage() {
         <Navbar />
         <section className="pt-[4rem]">
           <Reveal className="mb-6">
-            <BackLink />
+            <Link
+              to="/about"
+              className="text-rg-sm-normal group inline-flex items-center gap-2 text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+            >
+              <ArrowLeft
+                size={16}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transition-none"
+              />
+              Back to About
+            </Link>
           </Reveal>
           <RevealTitle className="serif-title text-black mb-3">Guestbook</RevealTitle>
           <Reveal>
@@ -28,7 +39,7 @@ export default function GuestbookPage() {
         </section>
         <ToTopButton />
         <Reveal>
-          <Footer hasGuestbook={false} />
+          <Footer />
         </Reveal>
       </main>
     </RevealPage>

@@ -80,7 +80,7 @@ export default function About() {
         <ToTopButton />
 
         <Reveal>
-          <Footer />
+          <Footer hasGuestbook />
         </Reveal>
       </main>
     </RevealPage>

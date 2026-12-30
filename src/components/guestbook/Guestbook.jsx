@@ -1,21 +1,30 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import useMediaQuery from '../sandbox/useMediaQuery';
 import NoteForm from './NoteForm';
 import NoteWall from './NoteWall';
+import OpenBook from './OpenBook';
 import { PILL, PILL_DARK } from './styles';
 import useGuestbook from './useGuestbook';
 
 const LATEST = 3;
+// Leaves room for the form on small screens
+const LATEST_SMALL = 1;
 const PAGE = 20;
 
-// The footer shows the latest few notes. `full` shows them all, a page at a time.
+// An open book with the latest few notes. `full` shows them all on a plain wall instead, a page at
+// a time.
 export default function Guestbook({ full = false }) {
-  const { pathname } = useLocation();
   const { notes, isOpen } = useGuestbook();
   const [decoded, setDecoded] = useState(false);
-  const [isWriting, setIsWriting] = useState(false);
-  const [limit, setLimit] = useState(full ? PAGE : LATEST);
+  const [isWriting, setIsWriting] = useState(!full);
+  const [hasAsked, setHasAsked] = useState(false);
+  const [pageLimit, setPageLimit] = useState(PAGE);
+  const isSmall = useMediaQuery('(max-width: 767px)');
+  const bookLimit = isSmall ? LATEST_SMALL : LATEST;
+  const limit = full ? pageLimit : bookLimit;
   const hasMore = notes.length > limit;
+  const wall = <NoteWall notes={notes.slice(0, limit)} decoded={decoded} inBook={!full} />;
 
   return (
     <div className="flex flex-col gap-5">
@@ -23,12 +32,19 @@ export default function Guestbook({ full = false }) {
         Every note here is written in binary. Drag the magnifying glass over the code to read it.
       </p>
 
-      <NoteWall notes={notes.slice(0, limit)} decoded={decoded} />
+      {full ? wall : <OpenBook>{wall}</OpenBook>}
 
       {/* Above the magnifying glass's handle, which can hang over the wall's edge */}
       <div className="relative z-10 flex flex-wrap gap-2">
         {isOpen && !isWriting && (
-          <button type="button" onClick={() => setIsWriting(true)} className={PILL_DARK}>
+          <button
+            type="button"
+            onClick={() => {
+              setHasAsked(true);
+              setIsWriting(true);
+            }}
+            className={PILL_DARK}
+          >
             Leave a note
           </button>
         )}
@@ -42,17 +58,17 @@ export default function Guestbook({ full = false }) {
         </button>
         {hasMore &&
           (full ? (
-            <button type="button" onClick={() => setLimit(limit + PAGE)} className={PILL}>
+            <button type="button" onClick={() => setPageLimit(limit + PAGE)} className={PILL}>
               Show more
             </button>
           ) : (
-            <Link to="/guestbook" state={{ from: pathname }} className={PILL}>
+            <Link to="/guestbook" className={PILL}>
               See all notes
             </Link>
           ))}
       </div>
 
-      {isWriting && <NoteForm onClose={() => setIsWriting(false)} />}
+      {isOpen && isWriting && <NoteForm autoFocus={hasAsked} onClose={() => setIsWriting(false)} />}
     </div>
   );
 }

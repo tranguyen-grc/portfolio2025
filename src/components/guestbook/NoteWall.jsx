@@ -19,9 +19,13 @@ const formatDate = (date) =>
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
 
-function Notes({ notes, show }) {
+// In a book, two notes per page, down the left page and then the right
+const BOOK_LAYOUT =
+  'md:grid md:grid-flow-col md:grid-cols-2 md:grid-rows-[auto_auto] md:content-start md:gap-x-20';
+
+function Notes({ notes, show, inBook }) {
   return (
-    <ul aria-hidden="true" className="flex flex-col gap-6">
+    <ul aria-hidden="true" className={`flex flex-col gap-6 ${inBook ? BOOK_LAYOUT : ''}`}>
       {notes.map(({ id, name, text, date }) => (
         <li key={id}>
           <p className="text-tiny-normal mb-1.5">
@@ -38,7 +42,7 @@ function Notes({ notes, show }) {
 // Notes in binary, with a magnifying glass to drag over them. Two copies of the notes sit on top
 // of each other: the digits, and a sheet with the letters. Only the part of the sheet inside the
 // glass shows, slightly enlarged. Between them, a red disc under the glass washes out the digits.
-export default function NoteWall({ notes, decoded }) {
+export default function NoteWall({ notes, decoded, inBook = false }) {
   const wallRef = useRef(null);
   const sheetRef = useRef(null);
   const lettersRef = useRef(null);
@@ -49,6 +53,7 @@ export default function NoteWall({ notes, decoded }) {
   const isSmall = useMediaQuery('(max-width: 639px)');
   const scale = isSmall ? 0.75 : 1;
   const all = [WELCOME, ...notes];
+  const padding = inBook ? 'p-7 md:p-10' : 'p-5 sm:p-7';
 
   // Centers the glass on a point of the wall, as near as fits
   const place = useCallback(
@@ -135,8 +140,8 @@ export default function NoteWall({ notes, decoded }) {
   };
 
   return (
-    // The glass may hang over the wall, but not widen the page
-    <div className="-mx-6 overflow-x-clip px-6 sm:-mx-10 sm:px-10">
+    // The glass may hang over the wall, but not widen the page. The book's dialog sees to that itself.
+    <div className={inBook ? '' : '-mx-6 overflow-x-clip px-6 sm:-mx-10 sm:px-10'}>
       <ul className="sr-only">
         {all.map(({ id, name, text }) => (
           <li key={id}>
@@ -149,10 +154,14 @@ export default function NoteWall({ notes, decoded }) {
         ref={wallRef}
         onClick={handleWallClick}
         data-decoded={decoded || undefined}
-        className="note-wall relative min-h-64 select-none rounded-2xl bg-[var(--raised)] shadow-[inset_0_0_0_1px_var(--line)]"
+        className={`note-wall relative select-none rounded-2xl ${
+          inBook
+            ? 'min-h-[19rem] md:min-h-[22rem]'
+            : 'min-h-64 bg-[var(--raised)] shadow-[inset_0_0_0_1px_var(--line)]'
+        }`}
       >
-        <div className="note-wall-digits p-5 sm:p-7">
-          <Notes notes={all} show="digits" />
+        <div className={`note-wall-digits ${padding}`}>
+          <Notes notes={all} show="digits" inBook={inBook} />
         </div>
         <div
           ref={redRef}
@@ -171,8 +180,8 @@ export default function NoteWall({ notes, decoded }) {
           ref={sheetRef}
           className="note-wall-sheet absolute inset-0 overflow-hidden rounded-2xl"
         >
-          <div ref={lettersRef} className="origin-top-left p-5 sm:p-7">
-            <Notes notes={all} show="letters" />
+          <div ref={lettersRef} className={`origin-top-left ${padding}`}>
+            <Notes notes={all} show="letters" inBook={inBook} />
           </div>
         </div>
         <div
