@@ -31,5 +31,9 @@ export default [
       'prettier/prettier': 'warn',
     },
   },
+  {
+    files: ['api/**/*.js', 'server/**/*.js', 'vite.config.js'],
+    languageOptions: { globals: globals.node },
+  },
   configPrettier,
 ];

@@ -4,6 +4,8 @@ import { GlassSystemProvider } from 'open-glass-ui';
 import Work from './pages/Work';
 import Archive from './pages/Fun';
 import About from './pages/About';
+import Guestbook from './pages/Guestbook';
+import GuestbookReview from './pages/GuestbookReview';
 import NotFound from './pages/NotFound';
 import { preloadPhotos } from './components/photos';
 import { useTheme } from './theme';
@@ -49,6 +51,8 @@ function App() {
         <Route path="/bespoke" element={<Bespoke />} />
         <Route path="/gemlato" element={<Gemlato />} />
         <Route path="/cnt" element={<CNT />} />
+        <Route path="/guestbook" element={<Guestbook />} />
+        <Route path="/guestbook/review" element={<GuestbookReview />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </GlassSystemProvider>

@@ -1,0 +1,207 @@
+import { useCallback, useLayoutEffect, useRef } from 'react';
+import useMediaQuery from '../sandbox/useMediaQuery';
+import BinaryText from './BinaryText';
+import MagnifyingGlass from './MagnifyingGlass';
+import { GLASS_RADIUS, GLASS_ZOOM } from './styles';
+
+const WELCOME = { id: 'welcome', name: 'Tra', text: 'You found it! Thanks for stopping by :)' };
+const GLIDE = '0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+const KEY_STEP = 16;
+const MOVES = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+
+const formatDate = (date) =>
+  new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+
+function Notes({ notes, show }) {
+  return (
+    <ul aria-hidden="true" className="flex flex-col gap-6">
+      {notes.map(({ id, name, text, date }) => (
+        <li key={id}>
+          <p className="text-tiny-normal mb-1.5">
+            {name}
+            {date && <span className="opacity-75"> · {formatDate(date)}</span>}
+          </p>
+          <BinaryText text={text} show={show} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Notes in binary, with a magnifying glass to drag over them. Two copies of the notes sit on top
+// of each other: the digits, and a sheet with the letters. Only the part of the sheet inside the
+// glass shows, slightly enlarged. Between them, a red disc under the glass washes out the digits.
+export default function NoteWall({ notes, decoded }) {
+  const wallRef = useRef(null);
+  const sheetRef = useRef(null);
+  const lettersRef = useRef(null);
+  const redRef = useRef(null);
+  const glassRef = useRef(null);
+  const position = useRef(null);
+  const grip = useRef(null);
+  const isSmall = useMediaQuery('(max-width: 639px)');
+  const scale = isSmall ? 0.75 : 1;
+  const all = [WELCOME, ...notes];
+
+  // Centers the glass on a point of the wall, as near as fits
+  const place = useCallback(
+    (x, y, glide = false) => {
+      const { clientWidth: width, clientHeight: height } = wallRef.current;
+      const radius = GLASS_RADIUS * scale;
+      // The glass may hang a little over the wall's edges
+      const edge = radius * 0.75;
+      const next = { x: clamp(x, edge, width - edge), y: clamp(y, edge, height - edge) };
+      position.current = next;
+
+      const sheet = sheetRef.current;
+      const letters = lettersRef.current;
+      sheet.style.transition = glide ? `clip-path ${GLIDE}, color 0.4s` : 'none';
+      letters.style.transition = glide ? `transform ${GLIDE}` : 'none';
+
+      // Decoding everything widens the circle until it covers the wall
+      const reach = decoded ? Math.hypot(width, height) : radius;
+      const zoom = decoded ? 1 : GLASS_ZOOM;
+      sheet.style.clipPath = `circle(${reach}px at ${next.x}px ${next.y}px)`;
+      // Enlarges around the center of the glass
+      letters.style.transform = `translate(${next.x * (1 - zoom)}px, ${
+        next.y * (1 - zoom)
+      }px) scale(${zoom})`;
+      [redRef.current, glassRef.current].forEach(({ style }) => {
+        style.transition = glide ? `transform ${GLIDE}, opacity 0.3s` : 'none';
+        style.transform = `translate(${next.x}px, ${next.y}px)`;
+      });
+    },
+    [decoded, scale],
+  );
+
+  // Starts over the beginning of the welcome note, and keeps its place when the wall changes size
+  useLayoutEffect(() => {
+    const settle = (glide) => {
+      const welcome = sheetRef.current.querySelector('.binary-text > *');
+      const { x, y } = position.current ?? {
+        x: 0,
+        y: welcome.offsetTop + welcome.offsetHeight / 2,
+      };
+      place(x, y, glide);
+    };
+    // Nothing to glide from the first time
+    settle(Boolean(position.current));
+    let isFirst = true;
+    const observer = new ResizeObserver(() => {
+      if (!isFirst) settle(false);
+      isFirst = false;
+    });
+    observer.observe(wallRef.current);
+    return () => observer.disconnect();
+  }, [place]);
+
+  const handlePointerDown = (event) => {
+    if (event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    grip.current = {
+      x: position.current.x - event.clientX,
+      y: position.current.y - event.clientY,
+    };
+  };
+
+  const handlePointerMove = (event) => {
+    if (!grip.current) return;
+    place(event.clientX + grip.current.x, event.clientY + grip.current.y);
+  };
+
+  const letGo = () => {
+    grip.current = null;
+  };
+
+  const handleKeyDown = (event) => {
+    const move = MOVES[event.key];
+    if (!move) return;
+    event.preventDefault();
+    place(position.current.x + move[0] * KEY_STEP, position.current.y + move[1] * KEY_STEP);
+  };
+
+  // Clicking the wall brings the glass over, which saves a long drag
+  const handleWallClick = (event) => {
+    if (decoded || glassRef.current.contains(event.target)) return;
+    const rect = wallRef.current.getBoundingClientRect();
+    place(event.clientX - rect.left, event.clientY - rect.top, true);
+  };
+
+  return (
+    // The glass may hang over the wall, but not widen the page
+    <div className="-mx-6 overflow-x-clip px-6 sm:-mx-10 sm:px-10">
+      <ul className="sr-only">
+        {all.map(({ id, name, text }) => (
+          <li key={id}>
+            {name}: {text}
+          </li>
+        ))}
+      </ul>
+
+      <div
+        ref={wallRef}
+        onClick={handleWallClick}
+        data-decoded={decoded || undefined}
+        className="note-wall relative min-h-64 select-none rounded-2xl bg-[var(--raised)] shadow-[inset_0_0_0_1px_var(--line)]"
+      >
+        <div className="note-wall-digits p-5 sm:p-7">
+          <Notes notes={all} show="digits" />
+        </div>
+        <div
+          ref={redRef}
+          className={`pointer-events-none absolute left-0 top-0 ${decoded ? 'opacity-0' : ''}`}
+        >
+          <div
+            style={{
+              width: GLASS_RADIUS * 2 * scale,
+              height: GLASS_RADIUS * 2 * scale,
+              translate: '-50% -50%',
+            }}
+            className="note-wall-red absolute rounded-full"
+          />
+        </div>
+        <div
+          ref={sheetRef}
+          className="note-wall-sheet absolute inset-0 overflow-hidden rounded-2xl"
+        >
+          <div ref={lettersRef} className="origin-top-left p-5 sm:p-7">
+            <Notes notes={all} show="letters" />
+          </div>
+        </div>
+        <div
+          ref={glassRef}
+          className={`absolute left-0 top-0 ${decoded ? 'pointer-events-none opacity-0' : ''}`}
+        >
+          <button
+            type="button"
+            data-draggable=""
+            disabled={decoded}
+            aria-label="Magnifying glass. Move it over the code with the arrow keys."
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={letGo}
+            onPointerCancel={letGo}
+            onKeyDown={handleKeyDown}
+            style={{
+              width: GLASS_RADIUS * 2 * scale,
+              height: GLASS_RADIUS * 2 * scale,
+              translate: '-50% -50%',
+            }}
+            className="pointer-events-none absolute cursor-grab touch-none rounded-full outline-offset-[12px] active:cursor-grabbing"
+          >
+            <span className="absolute left-1/2 top-1/2">
+              <MagnifyingGlass scale={scale} />
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

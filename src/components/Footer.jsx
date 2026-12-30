@@ -1,6 +1,7 @@
 import ContactLinks from './ContactLinks';
+import Guestbook from './guestbook/Guestbook';
 
-export default function Footer() {
+export default function Footer({ hasGuestbook = true }) {
   return (
     <footer className="py-[5rem] flex flex-col gap-7 text-black">
       {/* Headline */}
@@ -13,6 +14,13 @@ export default function Footer() {
 
       {/* Icons */}
       <ContactLinks className="gap-5" iconClass="h-7 w-auto" />
+
+      {hasGuestbook && (
+        <div className="my-8">
+          <h2 className="serif-heading text-black mb-2">Guestbook</h2>
+          <Guestbook />
+        </div>
+      )}
 
       {/* Footer note */}
       <div className="text-rg-sm-normal text-black">
