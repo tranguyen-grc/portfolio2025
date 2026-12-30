@@ -1,6 +1,4 @@
-import linkedin from '../assets/linkedin.svg';
-import behance from '../assets/behance.svg';
-import email from '../assets/email.svg';
+import ContactLinks from './ContactLinks';
 
 export default function Footer() {
   return (
@@ -14,17 +12,7 @@ export default function Footer() {
       </div>
 
       {/* Icons */}
-      <div className="flex gap-5 items-center">
-        <a href="https://www.linkedin.com/in/nguyen-tra/" target="_blank" rel="noopener noreferrer">
-          <img src={linkedin} alt="LinkedIn" className="h-6 w-7 cursor-pointer" />
-        </a>
-        <a href="https://www.behance.net/tranguyen58" target="_blank" rel="noopener noreferrer">
-          <img src={behance} alt="Behance" className="h-7 w-7 cursor-pointer" />
-        </a>
-        <a href="mailto:chiptra292@gmail.com">
-          <img src={email} alt="Email" className="h-7 w-7 cursor-pointer" />
-        </a>
-      </div>
+      <ContactLinks className="gap-5" iconClass="h-7 w-auto" />
 
       {/* Footer note */}
       <div className="text-rg-sm-normal text-black">

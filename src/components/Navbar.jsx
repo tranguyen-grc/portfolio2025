@@ -17,9 +17,9 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           to="/"
-          className="text-h6 text-black transition-transform hover:scale-105 hidden sm:block"
+          className="serif-heading text-black transition-transform hover:scale-105 hidden sm:block"
         >
-          TN
+          Tn.
         </Link>
 
         {/* Nav Links */}
