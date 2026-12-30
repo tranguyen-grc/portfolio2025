@@ -396,3 +396,9 @@ body:has([data-case-study])::after {
   font-weight: 400;
   font-family: 'General Sans', sans-serif;
 }
+
+/* Set by AnimatedCursor while its image stands in for the real cursor */
+.custom-cursor,
+.custom-cursor * {
+  cursor: none !important;
+}

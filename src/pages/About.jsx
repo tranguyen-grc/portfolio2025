@@ -2,6 +2,7 @@ import { ArrowDownToLine } from 'lucide-react';
 import { Glass } from 'open-glass-ui';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import AnimatedCursor from '../components/AnimatedCursor';
 import PhotoStack from '../components/PhotoStack';
 import Reveal from '../components/motion/Reveal';
 import RevealPage from '../components/motion/RevealPage';
@@ -19,6 +20,7 @@ export default function About() {
   return (
     <RevealPage>
       <main className="mx-auto max-w-[100rem] px-6 sm:px-10 lg:px-[8rem]">
+        <AnimatedCursor />
         <Navbar />
 
         <section
