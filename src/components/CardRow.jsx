@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, X, ZoomIn } from 'lucide-react';
 import { getImage, getImageColor } from '../assets/images';
 import useMediaQuery from './sandbox/useMediaQuery';
+import ZoomView from './ZoomView';
 
 const SKEW = 24;
 // How far the skew drops a card's right edge, as a share of its width
@@ -13,7 +14,7 @@ const GLIDE_MS = 95;
 const TAP_SLOP = 8;
 const SWIPE_STEP = 22;
 // From this width there's room for the title beside the piece, instead of below the row
-const LABEL_MIN_WIDTH = 1024;
+const LABEL_MIN_WIDTH = 1200;
 const LABEL_SPACE = 210;
 const LABEL_GAP = 16;
 // Height of the slider that touch screens get under the row
@@ -61,7 +62,7 @@ function measure(stage, count, isTouch) {
 // Where a card belongs. `x` and `y` are its center.
 function getTarget(index, { count, focus, open, ratio }, box) {
   if (open && index === focus) {
-    const maxHeight = box.fullHeight - 120;
+    const maxHeight = box.fullHeight - 134;
     const width = Math.min(box.width * 0.88, maxHeight * ratio);
     return {
       x: box.width / 2,
@@ -88,7 +89,7 @@ const roundButton =
 
 // A row of standing cards to rifle through. The row parts around one piece, picked by moving the
 // mouse along it or with the arrow keys. Touch screens get a slider, and can also tap or swipe.
-// Clicking opens that piece at its full shape.
+// Clicking opens that piece at its full shape, and clicking or pinching it again zooms in.
 // Items are `{ image, alt, title, detail, href }`, and only `image` and `alt` are required.
 export default function CardRow({ items }) {
   const stageRef = useRef(null);
@@ -102,6 +103,9 @@ export default function CardRow({ items }) {
   const isTouch = useMediaQuery('(pointer: coarse)');
   const [focus, setFocus] = useState(0);
   const [open, setOpen] = useState(false);
+  // While zoomed in on the open piece: `{ start }`, the point to magnify
+  const [zoom, setZoom] = useState(null);
+  const closeZoom = useCallback(() => setZoom(null), []);
   const reduceMotion = useReducedMotion();
 
   const count = items.length;
@@ -179,6 +183,7 @@ export default function CardRow({ items }) {
   }, [focus]);
 
   useEffect(() => {
+    if (zoom) return;
     const handleKeyDown = (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'Escape') setOpen(false);
@@ -189,10 +194,30 @@ export default function CardRow({ items }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [count]);
+  }, [count, zoom]);
 
   const limit = (index) => Math.max(0, Math.min(count - 1, index));
   const turn = (amount) => setFocus((focus + amount + count) % count);
+
+  const zoomInMiddle = () => {
+    const rect = cardRefs.current[focus].getBoundingClientRect();
+    setZoom({ start: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } });
+  };
+
+  const handlePointerDown = (event) => {
+    // A second finger on the open piece starts a pinch
+    const isPinch =
+      open && press.current && !event.isPrimary && cardRefs.current[focus].contains(event.target);
+    if (isPinch) {
+      press.current = null;
+      travel.current = TAP_SLOP;
+      setZoom({ start: null });
+      return;
+    }
+    press.current = { x: event.clientX, y: event.clientY, focus };
+    pressedWith.current = event.pointerType;
+    travel.current = 0;
+  };
 
   const handlePointerMove = (event) => {
     if (press.current) {
@@ -208,14 +233,13 @@ export default function CardRow({ items }) {
       setFocus(limit(press.current.focus + steps));
       return;
     }
-    // How far along the row the mouse is, from one end to the other
-    const box = measure(stageRef.current, count, isTouch);
-    const rect = stageRef.current.getBoundingClientRect();
-    const x = event.clientX - rect.left - box.width / 2;
-    const y = event.clientY - rect.top - box.centerY;
-    const along = (x - y * box.slope) / (1 + box.slope ** 2);
-    const end = ((count - 1) * box.gap) / 2 + box.room;
-    setFocus(limit(Math.round(((along / end + 1) / 2) * (count - 1))));
+    // Each piece is picked from the spot where it stands out, so it's always under the mouse.
+    // Only sideways movement counts, since the cards overlap in upright strips.
+    const { width: stageWidth, gap } = measure(stageRef.current, count, isTouch);
+    const x = event.clientX - stageRef.current.getBoundingClientRect().left - stageWidth / 2;
+    const position = x / gap + (count - 1) / 2;
+    // Going a little past halfway before switching keeps small movements from changing the piece
+    if (Math.abs(position - focus) > 0.65) setFocus(limit(Math.round(position)));
   };
 
   const handlePointerUp = (event) => {
@@ -236,6 +260,11 @@ export default function CardRow({ items }) {
         return;
       }
     }
+    if (open && cardRefs.current[focus].contains(event.target)) {
+      if (isKey) zoomInMiddle();
+      else setZoom({ start: { x: event.clientX, y: event.clientY } });
+      return;
+    }
     setOpen(!open);
   };
 
@@ -246,11 +275,7 @@ export default function CardRow({ items }) {
         role="group"
         aria-label="Pieces. Use the left and right arrow keys to browse, and Enter to open one."
         className="absolute inset-0 cursor-pointer touch-pan-y select-none"
-        onPointerDown={(event) => {
-          press.current = { x: event.clientX, y: event.clientY, focus };
-          pressedWith.current = event.pointerType;
-          travel.current = 0;
-        }}
+        onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={() => {
@@ -275,7 +300,9 @@ export default function CardRow({ items }) {
                 zIndex: isOpen ? count + 1 : count - i,
                 backgroundColor: getImageColor(image),
               }}
-              className="absolute left-0 top-0 block cursor-pointer overflow-hidden rounded-md dark:ring-1 dark:ring-[#fff]/15 shadow-[0_10px_24px_rgb(35_35_35/0.16)] will-change-transform"
+              className={`absolute left-0 top-0 block overflow-hidden rounded-md dark:ring-1 dark:ring-[#fff]/15 shadow-[0_10px_24px_rgb(35_35_35/0.16)] will-change-transform ${
+                isOpen ? 'cursor-zoom-in touch-none' : 'cursor-pointer'
+              }`}
             >
               <img
                 {...getImage(image)}
@@ -293,14 +320,37 @@ export default function CardRow({ items }) {
 
       {open ? (
         <>
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={() => setOpen(false)}
-            className={`${roundButton} absolute right-4 top-3 z-10 sm:right-6`}
+          <div
+            key="actions"
+            className="absolute right-4 top-3 z-30 flex flex-row-reverse gap-2 sm:flex-col sm:right-6"
           >
-            <X size={20} aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setOpen(false)}
+              className={roundButton}
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Zoom in"
+              onClick={zoomInMiddle}
+              className={roundButton}
+            >
+              <ZoomIn size={20} aria-hidden="true" />
+            </button>
+          </div>
+          {zoom && (
+            <ZoomView
+              image={item.image}
+              alt={item.alt}
+              card={cardRefs.current[focus]}
+              start={zoom.start}
+              isTouch={isTouch}
+              onClose={closeZoom}
+            />
+          )}
           <div className="absolute inset-x-4 bottom-3 z-10 flex items-center justify-center gap-4">
             <button
               type="button"
@@ -312,8 +362,9 @@ export default function CardRow({ items }) {
             </button>
             <div aria-live="polite" className="w-[24rem] min-w-0 text-center">
               {item.title && <p className="text-rg-sm-medium text-black">{item.title}</p>}
+              {item.detail && <p className="text-sm-normal text-[var(--muted)]">{item.detail}</p>}
               <p className="text-sm-normal text-[var(--muted)]">
-                {item.detail ?? `${focus + 1} / ${count}`}
+                {focus + 1} / {count}
               </p>
               {item.href && (
                 <a
@@ -335,8 +386,10 @@ export default function CardRow({ items }) {
       ) : (
         <>
           <div
+            // Without its own key, this would share an element with the buttons above, and its position
+            key="label"
             ref={labelRef}
-            className="pointer-events-none absolute left-0 top-0 z-10 hidden lg:block"
+            className="pointer-events-none absolute left-0 top-0 z-10 hidden min-[1200px]:block"
           >
             <Motion.div
               key={focus}
@@ -353,7 +406,7 @@ export default function CardRow({ items }) {
             className={`pointer-events-none absolute inset-x-6 flex items-end justify-between gap-4 sm:inset-x-10 ${isTouch ? 'bottom-14' : 'bottom-4'}`}
           >
             <div>
-              <div className="lg:hidden">
+              <div className="min-[1200px]:hidden">
                 {item.title && <p className="text-rg-sm-medium text-black">{item.title}</p>}
                 {item.detail && <p className="text-sm-normal text-[var(--muted)]">{item.detail}</p>}
               </div>

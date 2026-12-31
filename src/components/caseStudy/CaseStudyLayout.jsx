@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import BackLink from '../BackLink';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import ToTopButton from '../ToTopButton';
@@ -36,6 +37,11 @@ export default function CaseStudyLayout({
       <main data-case-study className="mx-auto max-w-[80rem] px-6 sm:px-10 lg:px-[12.625rem]">
         <article aria-labelledby="case-study-title">
           <header className="pb-14 pt-16 md:pt-20">
+            {/* On wide screens this link sits above the section menu instead */}
+            <Reveal className="mb-6 min-[1200px]:hidden">
+              <BackLink to="/" page="Work" />
+            </Reveal>
+
             {breadcrumb && (
               <Reveal as="p" className="mb-8 text-sm-normal text-[var(--label)]">
                 {breadcrumb}

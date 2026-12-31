@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import BackLink from '../components/BackLink';
 import { PILL, PILL_DARK } from '../components/guestbook/styles';
 import { request } from '../components/guestbook/useGuestbook';
 
@@ -99,7 +100,12 @@ export default function GuestbookReview() {
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-[5rem]">
       <meta name="robots" content="noindex" />
-      <h1 className="serif-title text-black">Review notes</h1>
+      <div>
+        <div className="mb-6">
+          <BackLink to="/guestbook" page="Guestbook" />
+        </div>
+        <h1 className="serif-title text-black">Review notes</h1>
+      </div>
 
       {!notes && (
         <form

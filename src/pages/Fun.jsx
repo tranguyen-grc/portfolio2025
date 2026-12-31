@@ -16,9 +16,14 @@ const ART = [
     alt: 'Two people reading a book together in the woods',
   },
   {
-    image: 'art/whale-sky',
-    title: 'Yozu Sky',
-    alt: 'White-haired figure under a sky of floating whales',
+    image: 'art/birthday-balloons',
+    title: 'Happy Birthday Yozu',
+    alt: 'Birthday piece with a cake, a penguin and orange balloons',
+  },
+  {
+    image: 'art/market-stall',
+    title: "Yozu Working at the Summoner's Rift Shop",
+    alt: 'Figure and a crowned penguin at a warmly lit stall',
   },
   {
     image: 'art/forest-rest',
@@ -26,14 +31,34 @@ const ART = [
     alt: 'White-haired figure lying under a tree in a sunlit forest',
   },
   {
+    image: 'art/blue-night',
+    title: 'Yozu Underwater',
+    alt: 'Caped figure and a penguin on a deep blue night',
+  },
+  {
+    image: 'art/purple-stage',
+    title: 'Idol Yozu',
+    alt: 'Performer with a headset under purple stage lights',
+  },
+  {
+    image: 'art/whale-sky',
+    title: 'Yozu Sky',
+    alt: 'White-haired figure under a sky of floating whales',
+  },
+  {
+    image: 'art/glasses',
+    title: 'Erm Ackshually Yozu',
+    alt: 'White-haired figure adjusting their glasses and pointing',
+  },
+  {
+    image: 'art/sparkler-penguin',
+    title: "New Year's Yozu",
+    alt: 'Figure holding a sparkler beside a penguin in a crown',
+  },
+  {
     image: 'art/hooded-profile',
     title: 'Sasuke Meme',
     alt: 'Dark-haired figure in a hood against a dark background',
-  },
-  {
-    image: 'art/birthday-balloons',
-    title: 'Happy Birthday Yozu',
-    alt: 'Birthday piece with a cake, a penguin and orange balloons',
   },
   {
     image: 'art/teal-magic',
@@ -42,19 +67,9 @@ const ART = [
     alt: 'Horned figure holding a glowing teal orb',
   },
   {
-    image: 'art/sparkler-penguin',
-    title: "New Year's Yozu",
-    alt: 'Figure holding a sparkler beside a penguin in a crown',
-  },
-  {
     image: 'art/gold-tie-portrait',
     title: 'Realistic Yozu',
     alt: 'Painterly portrait of a figure in a gold tie',
-  },
-  {
-    image: 'art/blue-night',
-    title: 'Yozu Underwater',
-    alt: 'Caped figure and a penguin on a deep blue night',
   },
   {
     image: 'art/seated-study',
@@ -62,25 +77,9 @@ const ART = [
     alt: 'White-haired figure seated against a loose brown background',
   },
   {
-    image: 'art/purple-stage',
-    title: 'Idol Yozu',
-    alt: 'Performer with a headset under purple stage lights',
-  },
-  {
     image: 'art/cosmic',
     title: 'Dark Cosmic Lux',
     alt: 'Purple cosmic figure holding a black hole',
-    href: 'https://www.behance.net/gallery/192704837/Illustrations',
-  },
-  {
-    image: 'art/glasses',
-    title: 'Erm Ackshually Yozu',
-    alt: 'White-haired figure adjusting their glasses and pointing',
-  },
-  {
-    image: 'art/market-stall',
-    title: "Yozu Working at the Summoner's Rift Shop",
-    alt: 'Figure and a crowned penguin at a warmly lit stall',
   },
   {
     image: 'art/hairpin-portrait',
