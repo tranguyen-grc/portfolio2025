@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, X, ZoomIn } from 'lucide-react';
 import { getImage, getImageColor } from '../assets/images';
 import useMediaQuery from './sandbox/useMediaQuery';
 import ZoomView from './ZoomView';
+import { playSound } from '../sound';
 
 const SKEW = 24;
 // How far the skew drops a card's right edge, as a share of its width
@@ -100,6 +101,7 @@ export default function CardRow({ items }) {
   const press = useRef(null);
   const travel = useRef(0);
   const pressedWith = useRef(null);
+  const lastFocus = useRef(0);
   const isTouch = useMediaQuery('(pointer: coarse)');
   const [focus, setFocus] = useState(0);
   const [open, setOpen] = useState(false);
@@ -174,6 +176,17 @@ export default function CardRow({ items }) {
       cancelAnimationFrame(frame.current);
     };
   }, [animateCards]);
+
+  useEffect(() => {
+    if (lastFocus.current !== focus) playSound('browse');
+    lastFocus.current = focus;
+  }, [focus]);
+  useEffect(() => {
+    if (open) playSound('open');
+  }, [open]);
+  useEffect(() => {
+    if (zoom) playSound('zoom');
+  }, [zoom]);
 
   // Keyboard focus follows the piece that stands out
   useEffect(() => {

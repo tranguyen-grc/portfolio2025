@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { getImage, getImageColor } from '../assets/images';
 import { PHOTO_SIZES, PHOTOS } from './photos';
+import { playSound } from '../sound';
 
 // The three places a photo can hold, back to front. `pile` is where it rests in the stack,
 // `spread` where it lands when the stack opens, and `lift` the spread photo under the cursor.
@@ -84,6 +85,7 @@ export default function PhotoStack() {
     if (event.pointerType !== 'mouse') return;
     openedAt.current = event.timeStamp;
     setLifted(null);
+    if (value) playSound('photos');
     setOpen(value);
   };
 
@@ -104,6 +106,7 @@ export default function PhotoStack() {
     // Keyboard clicks have a detail of 0
     const photo = open && event.detail !== 0 ? photoAt(event) : '';
     if (photo) bringToFront(photo);
+    if (photo || !open) playSound('photos');
 
     setLifted(null);
     if (event.detail !== 0 && pressedWith.current === 'mouse') {

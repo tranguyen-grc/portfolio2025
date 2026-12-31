@@ -6,6 +6,8 @@ import NoteList from './NoteList';
 import { GLASS_RADIUS, GLASS_ZOOM } from './styles';
 
 const GLIDE = '0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+// Decoding everything builds up along with its sound
+const DECODE = '0.95s cubic-bezier(0.6, 0, 0.3, 1)';
 const KEY_STEP = 16;
 const SWIPE = 40;
 const MOVES = {
@@ -54,8 +56,9 @@ export default function NoteWall({ notes, decoded, book }) {
 
       const sheet = sheetRef.current;
       const letters = lettersRef.current;
-      sheet.style.transition = glide ? `clip-path ${GLIDE}, color 0.4s` : 'none';
-      letters.style.transition = glide ? `transform ${GLIDE}` : 'none';
+      const motion = decoded ? DECODE : GLIDE;
+      sheet.style.transition = glide ? `clip-path ${motion}, color 0.4s` : 'none';
+      letters.style.transition = glide ? `transform ${motion}` : 'none';
 
       // Decoding everything widens the circle until it covers the wall
       const reach = decoded ? Math.hypot(width, height) : radius;

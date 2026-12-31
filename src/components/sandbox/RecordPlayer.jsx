@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import useSpotify from './useSpotify';
 import everyMomentOfYou from '../../assets/songs/every-moment-of-you.jpg';
+import neuLucDo from '../../assets/songs/neu-luc-do.jpg';
 import pineappleSlice from '../../assets/songs/pineapple-slice.jpg';
-import subtitle from '../../assets/songs/subtitle.jpg';
+import soulsoup from '../../assets/songs/soulsoup.jpg';
+import { playSound, setMusicPlaying } from '../../sound';
 
 const SONGS = [
   {
@@ -13,10 +15,10 @@ const SONGS = [
     cover: pineappleSlice,
   },
   {
-    id: '2fVh6ttCTTEkoFuGCAyItt',
-    title: 'Subtitle',
+    id: '4opy5i82STNOnjlUi5CgLU',
+    title: 'SOULSOUP',
     artist: 'OFFICIAL HIGE DANDISM',
-    cover: subtitle,
+    cover: soulsoup,
   },
   {
     id: '2tY05I4MCH2eKnWTITUspC',
@@ -24,13 +26,19 @@ const SONGS = [
     artist: 'Sung Si Kyung',
     cover: everyMomentOfYou,
   },
+  {
+    id: '5ouxRyInSdRBQubu3KTd97',
+    title: 'nếu lúc đó',
+    artist: 'tlinh, 2Pillz',
+    cover: neuLucDo,
+  },
 ];
 
 const SWAP_MS = 230;
 // Leaves time to cross the gap between the player and the list
 const HIDE_DELAY_MS = 350;
 // Width of the list plus its gap
-const LIST_WIDTH = 216;
+const LIST_WIDTH = 224;
 
 // Record player with two separate controls: the record (or the corner button) plays and pauses,
 // and the titles only change the song. With `listOnHover`, the song list slides out beside the
@@ -58,6 +66,12 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
 
   useEffect(() => () => clearTimeout(hideTimer.current), []);
 
+  // Sound effects stay out of the way of the song
+  useEffect(() => {
+    setMusicPlaying(isPlaying);
+    return () => setMusicPlaying(false);
+  }, [isPlaying]);
+
   // Open toward whichever side has room, since the player can be dragged
   const pickSide = () => {
     const base = baseRef.current.getBoundingClientRect();
@@ -67,6 +81,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
   const reveal = () => {
     clearTimeout(hideTimer.current);
     pickSide();
+    if (listOnHover && !showList) playSound('popup');
     setShowList(true);
   };
   const hideSoon = () => {
@@ -81,6 +96,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
     <div className="w-52 xl:w-[11.25rem]" onFocus={reveal} onBlur={hideSoon}>
       <div
         ref={baseRef}
+        data-list-open={(listOnHover && showList) || undefined}
         {...hoverProps}
         onPointerUp={pickSide}
         className="relative h-[13.875rem] xl:h-[12.625rem] rounded-3xl border border-[var(--cabinet-line)] bg-[var(--cabinet)] shadow-[0_14px_30px_rgb(35_35_35/0.14)]"
@@ -142,7 +158,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
         aria-label="Choose a song"
         className={`flex flex-col gap-0.5 rounded-[1.25rem] border border-[var(--line)] bg-[var(--raised)] p-1.5 ${
           listOnHover
-            ? `absolute top-6 w-[13rem] shadow-[0_16px_34px_rgb(35_35_35/0.14)] transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${listOnLeft ? 'right-full mr-2' : 'left-full ml-2'} ${showList ? '' : hiddenClass}`
+            ? `absolute top-6 w-[13rem] shadow-[0_16px_34px_rgb(35_35_35/0.14)] transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${listOnLeft ? 'right-full mr-4' : 'left-full ml-4'} ${showList ? '' : hiddenClass}`
             : 'mt-3'
         }`}
         {...hoverProps}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion as Motion, useMotionValue, useReducedMotion } from 'framer-motion';
+import { playSound } from '../../sound';
 
 const TIDY = { type: 'spring', stiffness: 170, damping: 24 };
 
@@ -45,7 +46,9 @@ export default function BoardItem({
       onDragStart={() => {
         wasDragged.current = true;
         bringToFront();
+        playSound('pickUp');
       }}
+      onDragEnd={() => playSound('putDown')}
       // Letting go after a drag shouldn't also click whatever is under the cursor
       onClickCapture={(event) => {
         if (!wasDragged.current || event.detail === 0) {

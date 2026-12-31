@@ -3,6 +3,7 @@ import BinaryText from './BinaryText';
 import { PILL, PILL_DARK } from './styles';
 import { clean, countLetters, fits, MAX_NAME, MAX_NOTE } from './text';
 import { request } from './useGuestbook';
+import { playSound } from '../../sound';
 
 const FIELD =
   'text-rg-sm-normal text-black w-full rounded-xl border border-[var(--line-strong)] bg-[var(--raised)] px-3.5 py-2.5 outline-none transition-colors focus:border-[var(--ink)]';
@@ -62,6 +63,7 @@ export default function NoteForm({ autoFocus, onClose }) {
         body: JSON.stringify({ name, text, website }),
       });
       setStatus('sent');
+      playSound('sent');
     } catch (problem) {
       setError(problem.message);
       setStatus('writing');

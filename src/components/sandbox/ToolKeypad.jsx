@@ -16,6 +16,7 @@ import pythonIcon from '../../assets/pythonIcon.svg';
 import reactIcon from '../../assets/reactIcon.svg';
 import tailwindIcon from '../../assets/tailwindIcon.svg';
 import Caption from './Caption';
+import { playSound } from '../../sound';
 
 const SIDES = ['Design', 'Code'];
 
@@ -75,6 +76,7 @@ export default function ToolKeypad() {
   const otherSide = side === 'Design' ? 'Code' : 'Design';
 
   const switchTo = (next) => {
+    if (next !== side) playSound('knob');
     setSide(next);
     setActiveKey(null);
   };
@@ -142,9 +144,17 @@ export default function ToolKeypad() {
                 aria-label={tool?.name}
                 aria-hidden={!tool}
                 onClick={showName}
+                // Clicks on hover instead
+                data-no-click-sound
                 onFocus={showName}
                 onBlur={hideName}
-                onPointerEnter={(event) => event.pointerType === 'mouse' && showName()}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== 'mouse') return;
+                  playSound('key');
+                  showName();
+                }}
+                // Touch screens can't hover, so a tap makes the sound there
+                onPointerUp={(event) => event.pointerType !== 'mouse' && playSound('key')}
                 onPointerLeave={(event) => event.pointerType === 'mouse' && hideName()}
                 className={`keypad-key ${key.Design ? 'keypad-key-flips' : ''}`}
                 style={{

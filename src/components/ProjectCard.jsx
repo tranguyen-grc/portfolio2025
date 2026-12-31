@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Reveal from './motion/Reveal';
 import { getImage, getImageColor } from '../assets/images';
+import { playSound } from '../sound';
 
 const SIZES = '(min-width: 1600px) 780px, (min-width: 1024px) 50vw, 90vw';
 
@@ -10,6 +11,7 @@ export default function ProjectCard({ to, name, title, description, role, durati
   return (
     <Link
       to={to}
+      onClick={() => playSound('caseStudy')}
       className="block rounded-[2rem] transition-transform duration-500 ease-out motion-safe:hover:scale-[1.02]"
     >
       <Reveal className="grid gap-6 rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-6 lg:grid-cols-[2fr_3fr] lg:gap-10">

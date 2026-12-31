@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 import BookCover from './BookCover';
 import Guestbook from './Guestbook';
 import useGuestbook from './useGuestbook';
+import { playSound } from '../../sound';
 
 const FADE = {
   open: { opacity: 1, transition: { duration: 0.3 } },
@@ -93,7 +94,10 @@ export default function GuestbookBook() {
         type="button"
         aria-haspopup="dialog"
         aria-label={canWrite ? 'Guestbook: leave a note' : 'Open the guestbook'}
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          playSound('book');
+          setIsOpen(true);
+        }}
         className="group relative block cursor-pointer rounded-lg outline-offset-8"
       >
         <span

@@ -8,6 +8,7 @@ import PageTurner from './PageTurner';
 import { PILL, PILL_DARK } from './styles';
 import useBookPages from './useBookPages';
 import useGuestbook from './useGuestbook';
+import { playSound } from '../../sound';
 
 const WELCOME = { id: 'welcome', name: 'Tra', text: 'You found it! Thanks for stopping by :)' };
 const PAGE = 20;
@@ -58,7 +59,10 @@ export default function Guestbook({ full = false }) {
         <button
           type="button"
           aria-pressed={decoded}
-          onClick={() => setDecoded(!decoded)}
+          onClick={() => {
+            if (!decoded) playSound('decode');
+            setDecoded(!decoded);
+          }}
           className={PILL}
         >
           {decoded ? 'Back to binary' : 'Decode all'}

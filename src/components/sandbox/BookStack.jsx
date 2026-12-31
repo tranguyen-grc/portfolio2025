@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Star } from 'lucide-react';
 
@@ -8,6 +8,7 @@ import heavenCover from '../../assets/books/heaven-officials-blessing.webp';
 import BoardPopup from './BoardPopup';
 import Caption from './Caption';
 import { FramedImage, Tag } from './PopupParts';
+import { playSound } from '../../sound';
 
 // Back to front. `focus` is the part of the cover shown in the pop-up. `pile` is how each book rests in the stack, `fan` how it sits when spread out.
 const BOOKS = [
@@ -74,6 +75,10 @@ export default function BookStack({ boardRef, floating }) {
   const [focused, setFocused] = useState(false);
   const fanned = hovered || focused || selected !== null;
   const book = BOOKS.find(({ title }) => title === selected);
+
+  useEffect(() => {
+    if (fanned) playSound('books');
+  }, [fanned]);
 
   return (
     <div className="relative flex flex-col items-center">

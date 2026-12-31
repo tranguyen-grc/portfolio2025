@@ -2,6 +2,15 @@
 @import 'open-glass-ui/styles.css' layer(ogui);
 @import 'tailwindcss';
 
+/* General Sans has no Vietnamese letters with two marks, such as ế and ệ, so Manrope fills in */
+@font-face {
+  font-family: 'General Sans';
+  src: url('./assets/fonts/manrope-vietnamese.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+  unicode-range: U+1EA0-1EF9;
+}
+
 @custom-variant dark (&:where([data-theme='dark'] *));
 
 :root {

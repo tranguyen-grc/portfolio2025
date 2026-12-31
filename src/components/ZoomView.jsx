@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useReducedMotion } from 'framer-motion';
 import { Minus, Plus, X } from 'lucide-react';
 import { getImage, getImageColor } from '../assets/images';
+import { playSound } from '../sound';
 
 const MOVE_MS = 320;
 // Pointer travel, in pixels, that makes a click a drag
@@ -11,6 +12,8 @@ const TAP_SLOP = 6;
 const MIN_MAX_SCALE = 2.5;
 const BUTTON_STEP = 1.5;
 const KEY_PAN = 80;
+// A pause this long, in milliseconds, ends one scroll or pinch and lets the next one make a sound
+const GESTURE_GAP = 250;
 const ARROWS = {
   ArrowLeft: [1, 0],
   ArrowRight: [-1, 0],
@@ -40,6 +43,7 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
   const pointers = useRef(new Map());
   const travel = useRef(0);
   const isClosing = useRef(false);
+  const lastZoom = useRef(0);
   const [shown, setShown] = useState(false);
   const [limits, setLimits] = useState({ atMin: false, atMax: false });
   const reduceMotion = useReducedMotion();
@@ -84,6 +88,23 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
     [apply],
   );
 
+  // One whoosh for each step, or for each whole scroll or pinch
+  const playZoom = useCallback((isGesture) => {
+    const now = performance.now();
+    if (!isGesture || now - lastZoom.current > GESTURE_GAP) playSound('zoom');
+    lastZoom.current = now;
+  }, []);
+
+  const zoomBy = useCallback(
+    (factor) => {
+      const { scale } = view.current;
+      const next = clamp(scale * factor, 1, getMaxScale());
+      if (Math.abs(next - scale) > 0.01) playZoom();
+      zoomTo(next, null, { animated: true });
+    },
+    [getMaxScale, playZoom, zoomTo],
+  );
+
   // The view that lines up with the card on the page
   const getCardView = useCallback(() => {
     const rect = card.getBoundingClientRect();
@@ -97,12 +118,15 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
   const close = useCallback(() => {
     if (isClosing.current) return;
     isClosing.current = true;
+    playZoom();
     setShown(false);
     apply(getCardView(), { animated: true, free: true });
     setTimeout(onClose, reduceMotion ? 0 : MOVE_MS);
-  }, [apply, getCardView, onClose, reduceMotion]);
+  }, [apply, getCardView, onClose, playZoom, reduceMotion]);
 
   useLayoutEffect(() => {
+    // Opening already made the sound for a pinch that's still going
+    lastZoom.current = performance.now();
     apply(getCardView(), { free: true });
     // Lets the browser place the image before it starts to move
     imageRef.current.getBoundingClientRect();
@@ -156,6 +180,7 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
       const before = Math.hypot(known.x - other.x, known.y - other.y);
       const after = Math.hypot(point.x - other.x, point.y - other.y);
       const next = clamp(scale * (after / Math.max(1, before)), 0.3, getMaxScale());
+      if (next !== scale) playZoom(true);
       const middle = { x: (point.x + other.x) / 2, y: (point.y + other.y) / 2 };
       zoomTo(next, middle, { free: next < 1 });
     };
@@ -172,10 +197,8 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const { scale, x, y } = view.current;
       if (event.key === 'Escape') close();
-      else if (event.key === '+' || event.key === '=')
-        zoomTo(Math.min(getMaxScale(), scale * BUTTON_STEP), null, { animated: true });
-      else if (event.key === '-')
-        zoomTo(Math.max(1, scale / BUTTON_STEP), null, { animated: true });
+      else if (event.key === '+' || event.key === '=') zoomBy(BUTTON_STEP);
+      else if (event.key === '-') zoomBy(1 / BUTTON_STEP);
       else if (ARROWS[event.key]) {
         const [dx, dy] = ARROWS[event.key];
         apply({ scale, x: x + dx * KEY_PAN, y: y + dy * KEY_PAN }, { animated: true });
@@ -190,6 +213,7 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
       const speed = event.ctrlKey ? 0.01 : 0.0016;
       const pixels = event.deltaMode === 1 ? event.deltaY * 30 : event.deltaY;
       const next = clamp(view.current.scale * Math.exp(-pixels * speed), 1, getMaxScale());
+      if (next !== view.current.scale) playZoom(true);
       zoomTo(next, { x: event.clientX, y: event.clientY });
     };
 
@@ -211,10 +235,7 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
       window.removeEventListener('wheel', handleWheel);
       window.removeEventListener('resize', handleResize);
     };
-  }, [apply, close, getCardView, getMaxScale, zoomTo]);
-
-  const step = (factor) =>
-    zoomTo(clamp(view.current.scale * factor, 1, getMaxScale()), null, { animated: true });
+  }, [apply, close, getCardView, getMaxScale, playZoom, zoomBy, zoomTo]);
 
   const fadeClass = `transition-opacity duration-300 motion-reduce:transition-none ${
     shown ? '' : 'opacity-0'
@@ -235,6 +256,7 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
         if (event.target.closest('button') || travel.current >= TAP_SLOP) return;
         if (event.target === imageRef.current && view.current.scale <= 1.01) {
           const point = { x: event.clientX, y: event.clientY };
+          playZoom();
           zoomTo(Math.min(getMaxScale(), MIN_MAX_SCALE), point, { animated: true });
         } else close();
       }}
@@ -273,7 +295,7 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
           type="button"
           aria-label="Zoom out"
           disabled={limits.atMin}
-          onClick={() => step(1 / BUTTON_STEP)}
+          onClick={() => zoomBy(1 / BUTTON_STEP)}
           className={`${buttonClass} pointer-events-auto`}
         >
           <Minus size={20} aria-hidden="true" />
@@ -285,7 +307,7 @@ export default function ZoomView({ image, alt, card, start, isTouch, onClose }) 
           type="button"
           aria-label="Zoom in"
           disabled={limits.atMax}
-          onClick={() => step(BUTTON_STEP)}
+          onClick={() => zoomBy(BUTTON_STEP)}
           className={`${buttonClass} pointer-events-auto`}
         >
           <Plus size={20} aria-hidden="true" />

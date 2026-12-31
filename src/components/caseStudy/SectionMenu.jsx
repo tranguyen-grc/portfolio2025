@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Glass } from 'open-glass-ui';
 import BackLink from '../BackLink';
+import useReadingSounds from './useReadingSounds';
 
 // A section becomes current once its top passes this fraction of the window height
 const ACTIVE_LINE = 0.35;
@@ -8,6 +9,8 @@ const ACTIVE_LINE = 0.35;
 // Back link and fixed table of contents, on a glass tab sticking out from the left edge of the window. Hidden below 1200px, where there is no gutter.
 export default function SectionMenu({ sections, accentClass }) {
   const [activeId, setActiveId] = useState(null);
+  const activeIndex = sections.findIndex(({ id }) => id === activeId);
+  const muteJump = useReadingSounds(activeIndex);
 
   useEffect(() => {
     const update = () => {
@@ -31,13 +34,12 @@ export default function SectionMenu({ sections, accentClass }) {
     const section = document.getElementById(id);
     if (!section) return;
     e.preventDefault();
+    muteJump();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     // Keyboard users continue from the section they jumped to
     section.focus({ preventScroll: true });
   };
-
-  const activeIndex = sections.findIndex(({ id }) => id === activeId);
 
   return (
     <div className="fixed left-6 top-36 z-10 hidden min-[1200px]:block">

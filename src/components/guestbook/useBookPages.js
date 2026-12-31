@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { NOTES_PER_PAGE } from './BookPages';
+import { playSound } from '../../sound';
 
 // Splits the notes into openings of the book and keeps track of the one showing. `turning` holds
 // the two openings on either side of a page while it turns.
@@ -20,6 +21,7 @@ export default function useBookPages(notes, isSpread) {
     (step) => {
       const next = current + step;
       if (next < 0 || next >= count) return;
+      playSound('page');
       setPrevious(reduceMotion ? null : current * size);
       setFirst(next * size);
     },

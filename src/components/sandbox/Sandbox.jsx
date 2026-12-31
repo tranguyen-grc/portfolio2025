@@ -7,6 +7,7 @@ import GameController from './GameController';
 import RecordPlayer from './RecordPlayer';
 import ToolKeypad from './ToolKeypad';
 import useMediaQuery from './useMediaQuery';
+import { playSound } from '../../sound';
 
 // Board of things to play with. From 1280px wide the objects are scattered and draggable;
 // below that they sit in a plain grid, where dragging would get in the way of scrolling.
@@ -32,7 +33,11 @@ export default function Sandbox() {
       <BoardItem {...itemProps} className="xl:absolute xl:left-[37.25%] xl:top-[24rem]">
         <BookStack boardRef={boardRef} floating={isBoard} />
       </BoardItem>
-      <BoardItem {...itemProps} className="md:row-span-2 xl:absolute xl:left-[69.5%] xl:top-20">
+      {/* Above everything while its song list is out, and until the list has faded away */}
+      <BoardItem
+        {...itemProps}
+        className="transition-[z-index] delay-300 duration-0 has-[[data-list-open]]:z-[1000]! has-[[data-list-open]]:delay-0 md:row-span-2 xl:absolute xl:left-[69.5%] xl:top-20"
+      >
         <RecordPlayer boardRef={boardRef} listOnHover={isBoard && canHover} />
       </BoardItem>
       <BoardItem {...itemProps} className="xl:absolute xl:left-[73.5%] xl:top-[24.5rem]">
@@ -43,7 +48,10 @@ export default function Sandbox() {
       {isBoard && (
         <button
           type="button"
-          onClick={() => setTidyCount((count) => count + 1)}
+          onClick={() => {
+            playSound('tidy');
+            setTidyCount((count) => count + 1);
+          }}
           className="text-sm-normal absolute bottom-5 left-6 cursor-pointer rounded-full bg-[var(--fill)] px-3 py-1.5 text-[var(--muted)] transition-colors duration-200 hover:text-[var(--ink)]"
         >
           Tidy up

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { playSound } from '../../sound';
 
 // Kept from the edges of the board, and from the object
 const GAP = 12;
@@ -27,6 +28,8 @@ export default function BoardPopup({
   useEffect(() => {
     closeRef.current = onClose;
   });
+
+  useEffect(() => playSound('popup'), []);
 
   const closeAndRefocus = () => {
     ref.current?.parentElement.querySelector('[aria-expanded="true"]')?.focus();
