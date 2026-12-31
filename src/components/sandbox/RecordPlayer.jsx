@@ -78,18 +78,18 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
   const hiddenClass = `pointer-events-none opacity-0 ${listOnLeft ? 'translate-x-4' : '-translate-x-4'}`;
 
   return (
-    <div className="w-52" onFocus={reveal} onBlur={hideSoon}>
+    <div className="w-52 xl:w-[11.25rem]" onFocus={reveal} onBlur={hideSoon}>
       <div
         ref={baseRef}
         {...hoverProps}
         onPointerUp={pickSide}
-        className="relative h-[13.875rem] rounded-3xl border border-[var(--cabinet-line)] bg-[var(--cabinet)] shadow-[0_14px_30px_rgb(35_35_35/0.14)]"
+        className="relative h-[13.875rem] xl:h-[12.625rem] rounded-3xl border border-[var(--cabinet-line)] bg-[var(--cabinet)] shadow-[0_14px_30px_rgb(35_35_35/0.14)]"
       >
         <button
           type="button"
           aria-label={action}
           onClick={toggle}
-          className={`group absolute left-4 top-3.5 h-[9.375rem] w-[9.375rem] cursor-pointer rounded-full bg-[repeating-radial-gradient(#171717_0_2px,#262626_3px_4px)] shadow-[0_8px_18px_rgb(35_35_35/0.35)] transition-[scale,opacity] duration-200 motion-reduce:transition-none ${
+          className={`group absolute left-4 top-3.5 h-[9.375rem] w-[9.375rem] xl:h-[8rem] xl:w-[8rem] cursor-pointer rounded-full bg-[repeating-radial-gradient(#171717_0_2px,#262626_3px_4px)] shadow-[0_8px_18px_rgb(35_35_35/0.35)] transition-[scale,opacity] duration-200 motion-reduce:transition-none ${
             isSwapping ? 'scale-[0.86] opacity-0' : ''
           }`}
         >
@@ -101,7 +101,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
               src={song.cover}
               alt=""
               draggable={false}
-              className="h-[5.375rem] w-[5.375rem] rounded-full"
+              className="h-[5.375rem] w-[5.375rem] rounded-full xl:h-[4.625rem] xl:w-[4.625rem]"
             />
             <span className="absolute h-2.5 w-2.5 rounded-full bg-[#f8f6f0]" />
           </span>
@@ -113,12 +113,12 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
         {/* Tonearm */}
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute left-[11rem] top-[1.625rem] h-0 w-0 transition-[rotate] duration-500 ease-[cubic-bezier(0.3,1.2,0.5,1)] motion-reduce:transition-none ${
+          className={`pointer-events-none absolute left-[11rem] top-[1.625rem] xl:left-[9.5rem] h-0 w-0 transition-[rotate] duration-500 ease-[cubic-bezier(0.3,1.2,0.5,1)] motion-reduce:transition-none ${
             isPlaying && !isSwapping ? 'rotate-[23deg]' : ''
           }`}
         >
           <span className="absolute -left-[10.5px] -top-[10.5px] h-[21px] w-[21px] rounded-full bg-[var(--tonearm)] shadow-[0_0_0_4px_var(--tonearm-base)]" />
-          <span className="absolute -left-[2px] top-0 h-[88px] w-[4px] rounded bg-[linear-gradient(#8f8f8c_82%,var(--tonearm-tip)_82%)]" />
+          <span className="absolute -left-[2px] top-0 h-[88px] w-[4px] xl:h-[76px] rounded bg-[linear-gradient(#8f8f8c_82%,var(--tonearm-tip)_82%)]" />
         </span>
 
         <div className="absolute bottom-3 left-4 right-[3.125rem]">
@@ -164,7 +164,7 @@ export default function RecordPlayer({ boardRef, listOnHover }) {
       </div>
 
       {/* Spotify's player appears here after the first play */}
-      <div className="relative">
+      <div className="relative xl:-mx-3.5">
         <div ref={containerRef} className="mt-2.5 overflow-hidden rounded-xl empty:hidden" />
         {/* Lets AnimatedCursor notice the mouse reaching the player */}
         <div data-embed-shield="" className="absolute inset-0" />

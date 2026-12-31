@@ -29,7 +29,7 @@ export default function GameController({ boardRef, floating }) {
         onClick={() => setOpen(!open)}
         className="block cursor-pointer rounded-[3rem] transition-transform duration-200 ease-out active:scale-[0.97] motion-safe:hover:-rotate-3"
       >
-        <ControllerArt className="block w-[11.5rem] drop-shadow-[0_10px_10px_rgb(35_35_35/0.16)]" />
+        <ControllerArt className="block w-[11.5rem] xl:w-[10rem] drop-shadow-[0_10px_10px_rgb(35_35_35/0.16)]" />
       </button>
       <Caption>Games</Caption>
 

@@ -80,7 +80,7 @@ function GuestbookDialog({ onClose }) {
   );
 }
 
-// A closed book that opens the guestbook when clicked
+// A closed book for the sandbox board that opens the guestbook when clicked
 export default function GuestbookBook() {
   // Also loads the notes, so they're ready when the book opens
   const { isOpen: canWrite } = useGuestbook();
@@ -94,21 +94,21 @@ export default function GuestbookBook() {
         aria-haspopup="dialog"
         aria-label={canWrite ? 'Guestbook: leave a note' : 'Open the guestbook'}
         onClick={() => setIsOpen(true)}
-        className="group flex cursor-pointer items-start gap-2 rounded-lg outline-offset-8"
+        className="group relative block cursor-pointer rounded-lg outline-offset-8"
       >
         <span
           aria-hidden="true"
-          className={`mt-8 flex w-[6.5rem] -rotate-6 flex-col items-end text-[var(--book-ink)] transition-opacity duration-500 ${
+          className={`absolute right-full top-4 mr-2 flex -rotate-6 flex-col items-end text-[var(--book-ink)] transition-opacity duration-500 ${
             canWrite ? '' : 'opacity-0'
           }`}
         >
-          <span className="handwritten text-right">
+          <span className="handwritten whitespace-nowrap text-right">
             Leave
             <br />a note
           </span>
           <svg
             viewBox="0 0 56 26"
-            width="56"
+            width="48"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
@@ -121,11 +121,14 @@ export default function GuestbookBook() {
           </svg>
         </span>
 
-        <span aria-hidden="true" className="closed-book block h-[13.5rem] w-[10.5rem]">
+        <span
+          aria-hidden="true"
+          className="closed-book block h-[10rem] w-[7.75rem] xl:h-[8.75rem] xl:w-[6.75rem]"
+        >
           <span className="closed-book-back" />
           <span className="closed-book-pages" />
           <span className="closed-book-front">
-            <BookCover className="text-[1.65rem]" />
+            <BookCover className="text-[1.3rem] xl:text-[1.125rem]" />
           </span>
         </span>
       </button>

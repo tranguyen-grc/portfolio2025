@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
+import GuestbookBook from '../guestbook/GuestbookBook';
 import BoardItem from './BoardItem';
 import BookStack from './BookStack';
 import Caption from './Caption';
 import GameController from './GameController';
 import RecordPlayer from './RecordPlayer';
-import StreamWindow from './StreamWindow';
-import ToolDock from './ToolDock';
+import ToolKeypad from './ToolKeypad';
 import useMediaQuery from './useMediaQuery';
 
 // Board of things to play with. From 1280px wide the objects are scattered and draggable;
@@ -23,20 +23,21 @@ export default function Sandbox() {
       ref={boardRef}
       className="relative isolate grid justify-items-center gap-10 overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] bg-[radial-gradient(var(--dot)_1px,transparent_1.2px)] bg-[size:22px_22px] px-4 py-7 sm:p-8 md:grid-cols-2 md:items-start xl:block xl:h-[40rem] xl:p-0"
     >
-      <ToolDock />
-
-      <BoardItem {...itemProps} className="xl:absolute xl:left-[16%] xl:top-20">
+      <BoardItem {...itemProps} className="md:row-span-2 xl:absolute xl:left-[7%] xl:top-24">
+        <ToolKeypad />
+      </BoardItem>
+      <BoardItem {...itemProps} className="xl:absolute xl:left-[40%] xl:top-24">
         <GameController boardRef={boardRef} floating={isBoard} />
       </BoardItem>
-      <BoardItem {...itemProps} className="xl:absolute xl:left-[21%] xl:top-[22rem]">
+      <BoardItem {...itemProps} className="xl:absolute xl:left-[37.25%] xl:top-[24rem]">
         <BookStack boardRef={boardRef} floating={isBoard} />
       </BoardItem>
-      <BoardItem {...itemProps} className="xl:absolute xl:left-[51%] xl:top-20">
+      <BoardItem {...itemProps} className="md:row-span-2 xl:absolute xl:left-[69.5%] xl:top-20">
         <RecordPlayer boardRef={boardRef} listOnHover={isBoard && canHover} />
       </BoardItem>
-      <BoardItem {...itemProps} className="xl:absolute xl:right-[7%] xl:top-[26rem]">
-        <StreamWindow />
-        <Caption>Favorite streamer</Caption>
+      <BoardItem {...itemProps} className="xl:absolute xl:left-[73.5%] xl:top-[24.5rem]">
+        <GuestbookBook />
+        <Caption>Guestbook</Caption>
       </BoardItem>
 
       {isBoard && (
