@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion as Motion,
   useMotionValue,
@@ -6,12 +6,25 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import portrait from '../assets/portraitColor.svg';
+import { Pause, Play } from 'lucide-react';
+import { Glass } from 'open-glass-ui';
+import Portrait from './portrait/Portrait';
+
+const KEY = 'portrait';
+
+// The visitor's saved choice, if any. Storage can be blocked.
+function getSaved() {
+  try {
+    return localStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
 
 // How close the cursor must be to attract a blob, as a fraction of the portrait's width
 const PULL_RANGE = 0.95;
 // How much of the distance to the cursor a blob covers when the cursor is right next to it
-const PULL_STRENGTH = 0.7;
+const PULL_STRENGTH = 0.4;
 // Longest a blob can stretch toward the cursor (0.2 = 20%)
 const MAX_STRETCH = 0.2;
 
@@ -75,7 +88,7 @@ function Blob({ className, home, spring, idle, cursorX, cursorY, active, width, 
           animate={still ? { y: 0, scale: 1 } : { y: [0, idle.bob, 0], scale: [1, idle.scale, 1] }}
           transition={
             still
-              ? { duration: 0 }
+              ? { duration: 0.6, ease: 'easeOut' }
               : { duration: idle.duration, repeat: Infinity, ease: 'easeInOut' }
           }
         >
@@ -89,6 +102,19 @@ function Blob({ className, home, spring, idle, cursorX, cursorY, active, width, 
 export default function PortraitWithBlobs() {
   const containerRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const [choice, setChoice] = useState(getSaved);
+  const isPlaying = choice ? choice === 'on' : !reduceMotion;
+  const Icon = isPlaying ? Pause : Play;
+
+  const toggle = () => {
+    const next = isPlaying ? 'off' : 'on';
+    setChoice(next);
+    try {
+      localStorage.setItem(KEY, next);
+    } catch {
+      // Not saved, but still applied
+    }
+  };
 
   const width = useMotionValue(464);
   // Cursor position relative to the portrait's center, in px
@@ -107,7 +133,7 @@ export default function PortraitWithBlobs() {
   }, [width]);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (!isPlaying) return;
 
     const container = containerRef.current;
     // Respond across the whole hero, not just over the portrait
@@ -129,7 +155,7 @@ export default function PortraitWithBlobs() {
       hero.removeEventListener('pointerleave', release);
       release();
     };
-  }, [reduceMotion, cursorX, cursorY, active]);
+  }, [isPlaying, cursorX, cursorY, active]);
 
   return (
     <div ref={containerRef} className="relative mx-auto aspect-[464/488] w-full max-w-[38rem]">
@@ -141,14 +167,22 @@ export default function PortraitWithBlobs() {
           cursorY={cursorY}
           active={active}
           width={width}
-          still={reduceMotion}
+          still={!isPlaying}
         />
       ))}
 
-      {/* Portrait */}
-      <div className="relative z-[2] w-full overflow-hidden rounded-xl">
-        <img src={portrait} alt="Tra Nguyen" className="h-full w-full object-cover" />
-      </div>
+      <Portrait playing={isPlaying} />
+
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={`${isPlaying ? 'Pause' : 'Play'} portrait animation`}
+        className="absolute bottom-[8%] right-[3%] z-[3] cursor-pointer rounded-full text-[var(--ink)] transition-transform duration-200 hover:scale-110"
+      >
+        <Glass as="span" interactive className="block rounded-full p-3">
+          <Icon size={18} fill="currentColor" strokeWidth={1} aria-hidden="true" />
+        </Glass>
+      </button>
     </div>
   );
 }

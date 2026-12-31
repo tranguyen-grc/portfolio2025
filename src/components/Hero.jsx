@@ -10,7 +10,7 @@ export default function Hero() {
     flex flex-col items-start gap-[10rem]
     w-full max-w-[90rem]
     min-h-screen md:h-auto
-    px-6 sm:px-10 lg:px-[12.625rem]
+    px-6 sm:px-10 lg:px-0
     pt-[6rem] sm:pt-[8rem] md:pt-[8rem] lg:pt-[8rem] xl:pt-[8rem]
     pb-[6rem] sm:pb-[8rem] lg:pb-[10rem]
     mx-auto
@@ -40,8 +40,10 @@ export default function Hero() {
           <div className="relative z-10 flex flex-col items-start gap-6 w-full max-w-[25.1875rem] min-w-[12rem] text-left">
             <RevealTitle className="serif-title text-black">Tra Nguyen</RevealTitle>
             <Reveal as="p" className="text-rg-sm-normal text-black">
-              A multidisciplinary designer pursuing a Master's in Human - Computer Interaction +
-              Design at the University of Washington.
+              {/* Keeps the dash and plus off the ends of lines */}A multidisciplinary designer
+              pursuing a Master's in <span className="whitespace-nowrap">Human - Computer</span>{' '}
+              <span className="whitespace-nowrap">Interaction + Design</span> at the University of
+              Washington.
             </Reveal>
             <Reveal>
               <ContactLinks className="gap-4" iconClass="h-5 w-auto" />
